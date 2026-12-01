@@ -1,348 +1,536 @@
+
 <!DOCTYPE html>
 <html lang="gu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PRAFUL BAMBHANIYA MUSIC 2.O</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Noto Sans Gujarati', 'Poppins', sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07090e">
+<title>PRAFUL BAMBHANIYA MUSIC 2.O</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-        body {
-            background-color: #07090e;
-            color: #ffffff;
-            padding-bottom: 130px;
-        }
-
-        header {
-            background: #0d111a;
-            padding: 15px 5%;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #1e293b;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .brand {
-            font-family: 'Poppins', sans-serif;
-            font-size: 20px;
-            font-weight: 800;
-            background: linear-gradient(90deg, #f59e0b, #10b981);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .badge-free {
-            background: rgba(16, 185, 129, 0.15);
-            color: #10b981;
-            border: 1px solid #10b981;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 700;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 35px 5% 25px;
-            background: radial-gradient(circle at top, #131c2e 0%, #07090e 80%);
-        }
-
-        .hero h1 { font-size: 28px; margin-bottom: 8px; }
-        .hero h1 span { color: #f59e0b; }
-        .hero p { color: #94a3b8; font-size: 14px; margin-bottom: 20px; }
-
-        .search-box {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            max-width: 540px;
-            margin: 0 auto 18px;
-        }
-
-        .search-box input {
-            flex: 1;
-            padding: 12px 18px;
-            border-radius: 30px;
-            border: 1px solid #334155;
-            background: #0f172a;
-            color: #fff;
-            font-size: 15px;
-            outline: none;
-        }
-
-        .search-box button {
-            background: #f59e0b;
-            color: #000;
-            border: none;
-            padding: 12px 22px;
-            border-radius: 30px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .tags {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .tag {
-            background: #1e293b;
-            color: #e2e8f0;
-            padding: 7px 14px;
-            border-radius: 20px;
-            font-size: 13px;
-            cursor: pointer;
-            border: none;
-        }
-
-        .tag.active, .tag:hover {
-            background: #10b981;
-            color: #000;
-            font-weight: 700;
-        }
-
-        .studio-section, .container { padding: 20px 5% 10px; }
-
-        .sec-title {
-            font-size: 19px;
-            margin-bottom: 14px;
-            border-left: 4px solid #f59e0b;
-            padding-left: 10px;
-        }
-
-        .studio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-
-        .beat-card {
-            background: #111827;
-            border: 1px solid #1e293b;
-            padding: 14px;
-            border-radius: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .beat-card h4 { font-size: 14px; }
-        .beat-card small { color: #94a3b8; font-size: 12px; }
-
-        .beat-btn {
-            background: #10b981;
-            color: #000;
-            border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-            gap: 15px;
-        }
-
-        .card {
-            background: #0f172a;
-            border-radius: 12px;
-            padding: 10px;
-            border: 1px solid #1e293b;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .card img {
-            width: 100%;
-            aspect-ratio: 1/1;
-            object-fit: cover;
-            border-radius: 8px;
-            margin-bottom: 8px;
-            background: #1e293b;
-        }
-
-        .card h3 {
-            font-size: 14px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            margin-bottom: 2px;
-        }
-
-        .card p {
-            font-size: 12px;
-            color: #94a3b8;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            margin-bottom: 8px;
-        }
-
-        .play-btn {
-            background: #1e293b;
-            color: #fff;
-            border: none;
-            padding: 8px;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            width: 100%;
-        }
-
-        .play-btn:hover, .play-btn.playing {
-            background: #f59e0b;
-            color: #000;
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px 5%;
-            color: #64748b;
-            font-size: 13px;
-        }
-
-        /* ફિક્સ્ડ ઓડિયો પ્લેયર */
-        .player-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: #0b0f19;
-            border-top: 2px solid #f59e0b;
-            padding: 10px 4%;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            z-index: 2000;
-        }
-
-        .now-playing {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex: 1;
-            min-width: 200px;
-        }
-
-        .now-playing img {
-            width: 42px;
-            height: 42px;
-            border-radius: 6px;
-            display: none;
-        }
-
-        .now-playing-text {
-            font-size: 13px;
-            overflow: hidden;
-        }
-
-        .now-playing-text b {
-            color: #f59e0b;
-            display: block;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .controls-wrap {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            width: 100%;
-            max-width: 380px;
-        }
-
-        audio {
-            height: 36px;
-            flex: 1;
-        }
-
-        .next-btn {
-            background: #10b981;
-            color: #000;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 6px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-    </style>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Noto Sans Gujarati','Poppins',sans-serif}
+:root{--bg:#07090e;--panel:#111827;--gold:#f59e0b;--green:#10b981;--muted:#94a3b8}
+body{background:var(--bg);color:#fff;padding-bottom:190px}
+header{position:sticky;top:0;z-index:100;background:#0d111a;border-bottom:1px solid #263244;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:800;background:linear-gradient(90deg,var(--gold),var(--green));background-clip:text;-webkit-background-clip:text;color:transparent}
+.badge{font-size:11px;color:var(--green);border:1px solid var(--green);padding:5px 10px;border-radius:20px}
+.hero{text-align:center;padding:35px 5% 25px;background:radial-gradient(circle at top,#18243a,var(--bg) 80%)}
+.hero h1{font-size:clamp(22px,5vw,32px);margin-bottom:10px}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:13px;color:var(--muted);margin-bottom:20px}
+.search-box{display:flex;gap:8px;max-width:560px;margin:auto auto 18px}
+.search-box input{min-width:0;flex:1;padding:13px 17px;border-radius:30px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:15px;outline:none}
+button{cursor:pointer;border:0}
+.search-box button{background:var(--gold);color:#000;padding:0 22px;border-radius:30px;font-weight:800}
+.tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.tag{background:#1e293b;color:#e2e8f0;padding:8px 13px;border-radius:22px;font-size:12px}
+.tag.active,.tag:hover{background:var(--green);color:#000}
+.section{padding:22px 5% 8px}
+.sec-title{font-size:18px;margin-bottom:14px;border-left:4px solid var(--gold);padding-left:10px}
+.studio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.beat-card{background:var(--panel);border:1px solid #263244;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.beat-card h4{font-size:13px}
+.beat-card small{color:var(--muted);font-size:11px}
+.beat-btn{background:var(--green);color:#000;width:42px;height:42px;border-radius:50%;font-size:17px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
+.card{background:#0f172a;border:1px solid #263244;border-radius:14px;padding:10px;overflow:hidden}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;background:#1e293b}
+.card h3{font-size:13px;margin:8px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card p{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:9px}
+.card-actions{display:flex;gap:6px}
+.play-btn,.queue-btn{flex:1;padding:9px 5px;border-radius:8px;font-weight:700;font-size:12px}
+.play-btn{background:var(--gold);color:#000}
+.queue-btn{background:#263244;color:#fff}
+.status{color:var(--muted);font-size:13px;padding:10px 0}
+.player-bar{position:fixed;bottom:0;left:0;width:100%;z-index:1000;background:#0b0f19;border-top:2px solid var(--gold);padding:10px 4%;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.now-playing{display:flex;align-items:center;gap:10px;min-width:0}
+.now-playing img{width:48px;height:48px;object-fit:cover;border-radius:8px}
+.now-text{min-width:0}
+.now-text b{display:block;color:var(--gold);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now-text small{font-size:10px;color:var(--muted)}
+.player-controls{display:flex;gap:7px;align-items:center}
+.control-btn{width:38px;height:38px;border-radius:50%;background:#263244;color:white;font-size:16px}
+.control-btn.main{background:var(--green);color:#000}
+.player-frame{grid-column:1/-1;width:100%;max-width:360px;margin:auto;display:none}
+.player-frame iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
+.queue-list{display:grid;gap:8px}
+.queue-item{display:flex;align-items:center;gap:10px;background:var(--panel);padding:8px;border-radius:10px}
+.queue-item img{width:48px;height:48px;object-fit:cover;border-radius:7px}
+.queue-item div{min-width:0;flex:1}
+.queue-item b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.queue-item small{color:var(--muted);font-size:10px}
+.queue-item button{background:#263244;color:#fff;padding:8px;border-radius:7px}
+footer{text-align:center;padding:25px 10px;color:#64748b;font-size:12px}
+@media(max-width:600px){
+ header{padding:12px 4%}.brand{font-size:15px}
+ .hero{padding-top:25px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .player-bar{grid-template-columns:1fr;padding:9px 4%}
+ .player-controls{justify-content:center}
+ .player-frame{max-width:300px}
+ body{padding-bottom:230px}
+}
+</style>
 </head>
+
 <body>
 
-    <header>
-        <div class="brand">PRAFUL BAMBHANIYA MUSIC 2.O</div>
-        <div class="badge-free">100% FREE • ONLY AUDIO</div>
-    </header>
+<header>
+ <div class="brand">PRAFUL BAMBHANIYA MUSIC 2.O</div>
+ <div class="badge">🎵 GUJARATI MUSIC</div>
+</header>
 
-    <section class="hero">
-        <h1>ગુજરાતી સંગીતની નવી દુનિયા — <span>2.O</span></h1>
-        <p>કોઈપણ અપલોડ કે MP4 વિડિયો વગર, સીધા જ તમારા મનપસંદ ગુજરાતી ગીતો સાંભળો.</p>
+<section class="hero">
+ <h1>ગુજરાતી સંગીતની નવી દુનિયા — <span>2.O</span></h1>
+ <p>તમારા મનપસંદ ગુજરાતી ગીતો શોધો અને સાંભળો.</p>
 
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="ગીત કે સિંગર લખો (દા.ત. Kirtidan Gadhvi)..." onkeypress="if(event.key==='Enter') searchMusic()">
-            <button type="button" onclick="searchMusic()">શોધો</button>
-        </div>
+ <div class="search-box">
+  <input id="searchInput" type="search" placeholder="ગીત કે સિંગર લખો..." autocomplete="off">
+  <button onclick="searchMusic()">🔍 શોધો</button>
+ </div>
 
-        <div class="tags">
-            <button type="button" class="tag active" onclick="selectTag(this, 'Gujarati')">🔥 ટ્રેન્ડિંગ ગુજરાતી</button>
-            <button type="button" class="tag" onclick="selectTag(this, 'Gujarati Garba')">💃 ગરબા</button>
-            <button type="button" class="tag" onclick="selectTag(this, 'Kirtidan Gadhvi')">🎤 કીર્તિદાન ગઢવી</button>
-            <button type="button" class="tag" onclick="selectTag(this, 'Geeta Rabari')">🎶 ગીતા રબારી</button>
-            <button type="button" class="tag" onclick="selectTag(this, 'Kinjal Dave')">🎵 કિંજલ દવે</button>
-            <button type="button" class="tag" onclick="selectTag(this, 'Gujarati Bhajan')">🙏 ભજન</button>
-        </div>
-    </section>
+ <div class="tags">
+  <button class="tag active" onclick="selectTag(this,'Gujarati')">🔥 ટ્રેન્ડિંગ</button>
+  <button class="tag" onclick="selectTag(this,'Gujarati Garba')">💃 ગરબા</button>
+  <button class="tag" onclick="selectTag(this,'Kirtidan Gadhvi')">🎤 કીર્તિદાન</button>
+  <button class="tag" onclick="selectTag(this,'Geeta Rabari')">🎶 ગીતા રબારી</button>
+  <button class="tag" onclick="selectTag(this,'Kinjal Dave')">🎵 કિંજલ દવે</button>
+  <button class="tag" onclick="selectTag(this,'Gujarati Bhajan')">🙏 ભજન</button>
+ </div>
+</section>
 
-    <div class="studio-section">
-        <div class="sec-title">🎹 Self Audio Studio (ઓફલાઇન લાઈવ ધૂન)</div>
-        <div class="studio-grid">
-            <div class="beat-card">
-                <div>
-                    <h4>શાંત ધ્યાન & બંસરી ધૂન</h4>
-                    <small>100% Self Audio</small>
-                </div>
-                <button type="button" class="beat-btn" onclick="toggleSynth('flute', this)">▶</button>
-            </div>
-            <div class="beat-card">
-                <div>
-                    <h4>ગરબા તાલ રિધમ</h4>
-                    <small>100% Self Audio</small>
-                </div>
-                <button type="button" class="beat-btn" onclick="toggleSynth('garba', this)">▶</button>
-            </div>
-            <div class="beat-card">
-                <div>
-                    <h4>રાત્રિ ચિલ Lo-Fi</h4>
-                    <small>100% Self Audio</small>
-                </div>
-                <button type="button" class="beat-btn" onclick="toggleSynth('lofi', this)">▶</button>
-            </div>
-        </div>
-    </div>
+<section class="section">
+ <div class="sec-title">🎹 SELF AUDIO STUDIO</div>
+ <div class="studio-grid">
+  <div class="beat-card">
+   <div><h4>🪈 શાંત બંસરી ધૂન</h4><small>Original generated sound</small></div>
+   <button class="beat-btn" onclick="toggleSynth('flute',this)">▶</button>
+  </div>
+  <div class="beat-card">
+   <div><h4>🥁 ગરબા તાલ રિધમ</h4><small>Original generated sound</small></div>
+   <button class="beat-btn" onclick="toggleSynth('garba',this)">▶</button>
+  </div>
+  <div class="beat-card">
+   <div><h4>🌙 રાત્રિ Lo-Fi</h4><small>Original generated sound</small></div>
+   <button class="beat-btn" onclick="toggleSynth('lofi',this)">▶</button>
+  </div>
+ </div>
+</section>
 
-    <div class="container">
-        <div class="sec-title" id="sectionHeading">⏳ ગીતો લોડ થઈ રહ્યા છે...</div>
-        <div class="grid" id="songGrid"></div>
-    </div>
+<section class="section">
+ <div class="sec-title" id="sectionHeading">🔥 ગુજરાતી ગીતો</div>
+ <div id="status" class="status">ગીતો લોડ કરવા માટે Search કરો.</div>
+ <div class="grid" id="songGrid"></div>
+</section>
 
+<section class="section">
+ <div class="sec-title">🎧 PLAY QUEUE</div>
+ <div id="queueList" class="queue-list">
+  <div class="status">Queue ખાલી છે.</div>
+ </div>
+</section>
+
+<footer>
+ © 2026 PRAFUL BAMBHANIYA MUSIC 2.O
+</footer>
+
+<div class="player-bar">
+ <div class="now-playing">
+  <img id="nowImage" alt="">
+  <div class="now-text">
+   <b id="nowTitle">કોઈ ગીત પસંદ નથી</b>
+   <small id="nowChannel">PRAFUL MUSIC PLAYER</small>
+  </div>
+ </div>
+
+ <div class="player-controls">
+  <button class="control-btn" onclick="playPrevious()" title="Previous">⏮</button>
+  <button class="control-btn main" onclick="togglePlayer()" title="Play/Pause">▶</button>
+  <button class="control-btn" onclick="playNext()" title="Next">⏭</button>
+  <button class="control-btn" onclick="toggleVideo()" title="Show player">▣</button>
+ </div>
+
+ <div class="player-frame" id="playerFrame">
+  <iframe id="youtubePlayer" title="YouTube music player"
+   allow="autoplay; encrypted-media; picture-in-picture"
+   allowfullscreen></iframe>
+ </div>
+</div>
+
+<!-- જો config.js બનાવ્યું હોય તો તેમાં API key મૂકો -->
+<script src="config.js"></script>
+
+<script>
+"use strict";
+
+const API_KEY = window.PRAFUL_CONFIG?.YOUTUBE_API_KEY || "";
+const songGrid = document.getElementById("songGrid");
+const statusBox = document.getElementById("status");
+const searchInput = document.getElementById("searchInput");
+
+let songs = [];
+let queue = [];
+let currentIndex = -1;
+let currentVideo = null;
+let audioContext = null;
+let synthTimer = null;
+let synthNodes = [];
+let activeSynthButton = null;
+let playerPlaying = false;
+
+function setStatus(message){
+ statusBox.textContent = message;
+}
+
+async function searchMusic(query){
+ const term = (query || searchInput.value).trim();
+ if(!term){
+  setStatus("કૃપા કરીને ગીત અથવા સિંગરનું નામ લખો.");
+  return;
+ }
+
+ if(!API_KEY){
+  setStatus("YouTube API key મળતી નથી. config.js ફાઇલમાં PRAFUL_CONFIG.YOUTUBE_API_KEY ઉમેરો.");
+  return;
+ }
+
+ document.getElementById("sectionHeading").textContent = "🔍 " + term;
+ setStatus("ગીતો શોધાઈ રહ્યા છે...");
+ songGrid.innerHTML = "";
+
+ try{
+  const searchURL = new URL("https://www.googleapis.com/youtube/v3/search");
+  searchURL.search = new URLSearchParams({
+   part:"snippet",
+   q:term,
+   type:"video",
+   videoCategoryId:"10",
+   maxResults:"25",
+   regionCode:"IN",
+   safeSearch:"strict",
+   key:API_KEY
+  });
+
+  const searchResponse = await fetch(searchURL);
+  const searchData = await searchResponse.json();
+
+  if(!searchResponse.ok) throw new Error(searchData.error?.message || "Search failed");
+
+  const ids = (searchData.items || [])
+   .map(item=>item.id?.videoId)
+   .filter(Boolean);
+
+  if(!ids.length){
+   setStatus("કોઈ ગીત મળ્યું નથી.");
+   return;
+  }
+
+  const detailURL = new URL("https://www.googleapis.com/youtube/v3/videos");
+  detailURL.search = new URLSearchParams({
+   part:"contentDetails,snippet",
+   id:ids.join(","),
+   key:API_KEY
+  });
+
+  const detailResponse = await fetch(detailURL);
+  const detailData = await detailResponse.json();
+  if(!detailResponse.ok) throw new Error(detailData.error?.message || "Video details failed");
+
+  songs = (detailData.items || [])
+   .filter(video=>durationSeconds(video.contentDetails.duration)>=120)
+   .map(video=>({
+    id:video.id,
+    title:video.snippet.title,
+    channel:video.snippet.channelTitle,
+    image:video.snippet.thumbnails?.medium?.url ||
+          video.snippet.thumbnails?.default?.url || ""
+   }));
+
+  renderSongs();
+
+  if(!songs.length){
+   setStatus("2 મિનિટથી લાંબું ગીત મળ્યું નથી. બીજી Search કરો.");
+  }else{
+   setStatus(songs.length + " ગીતો મળ્યાં.");
+  }
+
+ }catch(error){
+  console.error(error);
+  setStatus("Error: " + error.message + " — API key અને quota તપાસો.");
+ }
+}
+
+function durationSeconds(duration){
+ const match = duration.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+ if(!match) return 0;
+ return (Number(match[1]||0)*3600) +
+        (Number(match[2]||0)*60) +
+        Number(match[3]||0);
+}
+
+function renderSongs(){
+ songGrid.innerHTML = "";
+
+ songs.forEach((song,index)=>{
+  const card = document.createElement("article");
+  card.className = "card";
+
+  const img = document.createElement("img");
+  img.src = song.image;
+  img.alt = song.title;
+  img.loading = "lazy";
+
+  const title = document.createElement("h3");
+  title.textContent = song.title;
+
+  const channel = document.createElement("p");
+  channel.textContent = song.channel;
+
+  const actions = document.createElement("div");
+  actions.className = "card-actions";
+
+  const play = document.createElement("button");
+  play.className = "play-btn";
+  play.textContent = "▶ Play";
+  play.onclick = ()=>playSong(index);
+
+  const add = document.createElement("button");
+  add.className = "queue-btn";
+  add.textContent = "＋ Queue";
+  add.onclick = ()=>addToQueue(song);
+
+  actions.append(play,add);
+  card.append(img,title,channel,actions);
+  songGrid.appendChild(card);
+ });
+}
+
+function selectTag(button,term){
+ document.querySelectorAll(".tag").forEach(tag=>tag.classList.remove("active"));
+ button.classList.add("active");
+ searchInput.value = term;
+ searchMusic(term);
+}
+
+function playSong(index){
+ if(index<0 || index>=songs.length) return;
+ currentIndex = index;
+ currentVideo = songs[index];
+ queue = songs.slice(index+1);
+ renderQueue();
+ loadVideo(currentVideo);
+}
+
+function loadVideo(song){
+ if(!song) return;
+ currentVideo = song;
+
+ document.getElementById("nowTitle").textContent = song.title;
+ document.getElementById("nowChannel").textContent = song.channel;
+ document.getElementById("nowImage").src = song.image;
+ document.getElementById("nowImage").style.display = "block";
+
+ const frame = document.getElementById("youtubePlayer");
+ frame.src = "https://www.youtube.com/embed/" +
+  encodeURIComponent(song.id) +
+  "?autoplay=1&rel=0&playsinline=1";
+
+ document.getElementById("playerFrame").style.display = "block";
+ playerPlaying = true;
+}
+
+function addToQueue(song){
+ if(queue.some(item=>item.id===song.id) || currentVideo?.id===song.id){
+  setStatus("આ ગીત પહેલેથી Queue માં છે.");
+  return;
+ }
+ queue.push(song);
+ renderQueue();
+ setStatus("Queue માં ગીત ઉમેરાયું.");
+}
+
+function renderQueue(){
+ const list = document.getElementById("queueList");
+ list.innerHTML = "";
+
+ if(!queue.length){
+  list.innerHTML = '<div class="status">Queue ખાલી છે.</div>';
+  return;
+ }
+
+ queue.forEach((song,index)=>{
+  const item = document.createElement("div");
+  item.className = "queue-item";
+
+  const img = document.createElement("img");
+  img.src = song.image;
+  img.alt = "";
+
+  const info = document.createElement("div");
+  const title = document.createElement("b");
+  title.textContent = song.title;
+  const channel = document.createElement("small");
+  channel.textContent = song.channel;
+  info.append(title,channel);
+
+  const play = document.createElement("button");
+  play.textContent = "▶";
+  play.onclick = ()=>{
+   currentIndex = songs.findIndex(s=>s.id===song.id);
+   loadVideo(song);
+   queue.splice(index,1);
+   renderQueue();
+  };
+
+  const remove = document.createElement("button");
+  remove.textContent = "✕";
+  remove.onclick = ()=>{
+   queue.splice(index,1);
+   renderQueue();
+  };
+
+  item.append(img,info,play,remove);
+  list.appendChild(item);
+ });
+}
+
+function playNext(){
+ if(queue.length){
+  const next = queue.shift();
+  currentIndex = songs.findIndex(song=>song.id===next.id);
+  renderQueue();
+  loadVideo(next);
+  return;
+ }
+
+ if(currentIndex>=0 && currentIndex<songs.length-1){
+  playSong(currentIndex+1);
+  return;
+ }
+
+ setStatus("આગળ ગીત ઉપલબ્ધ નથી.");
+}
+
+function playPrevious(){
+ if(currentIndex>0){
+  playSong(currentIndex-1);
+ }else{
+  setStatus("પહેલું ગીત ચાલી રહ્યું છે.");
+ }
+}
+
+function togglePlayer(){
+ if(!currentVideo){
+  if(songs.length) playSong(0);
+  else setStatus("પહેલા ગીત Search કરો.");
+  return;
+ }
+
+ const frame = document.getElementById("youtubePlayer");
+ if(playerPlaying){
+  frame.contentWindow.postMessage(
+   JSON.stringify({event:"command",func:"pauseVideo",args:[]}),
+   "*"
+  );
+  playerPlaying = false;
+ }else{
+  frame.contentWindow.postMessage(
+   JSON.stringify({event:"command",func:"playVideo",args:[]}),
+   "*"
+  );
+  playerPlaying = true;
+ }
+}
+
+function toggleVideo(){
+ const box = document.getElementById("playerFrame");
+ box.style.display = box.style.display==="block" ? "none" : "block";
+}
+
+/* ORIGINAL SELF-GENERATED AUDIO */
+async function toggleSynth(type,button){
+ if(synthTimer){
+  stopSynth();
+  if(activeSynthButton===button) return;
+ }
+
+ const AudioCtx = window.AudioContext || window.webkitAudioContext;
+ if(!AudioCtx){
+  alert("તમારા Browser માં Audio support નથી.");
+  return;
+ }
+
+ audioContext = audioContext || new AudioCtx();
+ await audioContext.resume();
+
+ activeSynthButton = button;
+ button.textContent = "Ⅱ";
+
+ let step = 0;
+ const notes = type==="garba"
+  ? [130,165,196,220,196,165]
+  : type==="lofi"
+  ? [110,130,146,164,146,130]
+  : [523,587,659,784,659,587];
+
+ const interval = type==="garba" ? 250 : type==="lofi" ? 650 : 500;
+
+ synthTimer = setInterval(()=>{
+  const now = audioContext.currentTime;
+  const frequency = notes[step % notes.length];
+
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = type==="flute" ? "sine" : type==="lofi" ? "triangle" : "sine";
+  osc.frequency.setValueAtTime(frequency,now);
+
+  gain.gain.setValueAtTime(0.0001,now);
+  gain.gain.exponentialRampToValueAtTime(0.12,now+0.03);
+  gain.gain.exponentialRampToValueAtTime(0.0001,now+0.4);
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+  osc.start(now);
+  osc.stop(now+0.45);
+
+  synthNodes.push(osc);
+  step++;
+ },interval);
+}
+
+function stopSynth(){
+ if(synthTimer) clearInterval(synthTimer);
+ synthTimer = null;
+ synthNodes.forEach(node=>{
+  try{node.stop()}catch(e){}
+ });
+ synthNodes = [];
+
+ if(activeSynthButton){
+  activeSynthButton.textContent = "▶";
+  activeSynthButton = null;
+ }
+}
+
+searchInput.addEventListener("keydown",event=>{
+ if(event.key==="Enter") searchMusic();
+});
+
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden && synthTimer) stopSynth();
+});
+
+/* પ્રથમ વખત Gujarati ટ્રેન્ડિંગ લોડ કરો */
+window.addEventListener("load",()=>{
+ if(API_KEY){
+  searchMusic("Gujarati latest songs");
+ }else{
+  setStatus("Search ચાલુ કરવા config.js માં YouTube API key ઉમેરો.");
+ }
+});
+</script>
+</body>
+</html>
