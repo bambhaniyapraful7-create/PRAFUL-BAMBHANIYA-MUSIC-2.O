@@ -197,7 +197,7 @@ async function searchMusic(query){
  }
 
  if(!API_KEY){
-  setStatus("YouTube API key મળતી નથી. config.js ફાઇલમાં PRAFUL_CONFIG.YOUTUBE_API_KEY ઉમેરો.");
+setStatus("YouTube API Key index.html માં તપાસો.");
   return;
  }
 
@@ -533,7 +533,7 @@ window.addEventListener("load",()=>{
  if(API_KEY){
   searchMusic("Gujarati latest songs");
  }else{
-  setStatus("Search ચાલુ કરવા config.js માં YouTube API key ઉમેરો.");
+  setStatus("YouTube API Key index.html માં તપાસો.");
  }
 });
 </script>
