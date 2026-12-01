@@ -3,258 +3,164 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#121212">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
 <title>PRAFUL MUSIC 2.O</title>
 
 <style>
 *{box-sizing:border-box}
-:root{
- --bg:#000;
- --panel:#121212;
- --card:#181818;
- --green:#1ed760;
- --text:#fff;
- --muted:#aaa;
-}
 body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;
- padding-bottom:115px;
+ margin:0;background:#101010;color:white;
+ font-family:Arial,sans-serif;padding-bottom:110px
 }
-button{cursor:pointer;border:0;font-weight:bold}
-.app{
- display:grid;
- grid-template-columns:235px 1fr;
- gap:8px;
- min-height:calc(100vh - 115px);
- padding:8px;
+header{
+ padding:20px;background:#181818;
+ display:flex;justify-content:space-between;
+ align-items:center;position:sticky;top:0;z-index:5
 }
-.sidebar{
- background:var(--panel);
- border-radius:10px;
- padding:20px 14px;
+.logo{font-size:23px;font-weight:bold;color:#1ed760}
+main{padding:18px;max-width:1200px;margin:auto}
+h2{font-size:21px}
+button{
+ border:0;border-radius:25px;padding:11px 17px;
+ background:#282828;color:white;cursor:pointer;
+ margin:4px;font-weight:bold
 }
-.logo{font-size:21px;font-weight:bold;color:var(--green);margin-bottom:30px}
-.logo span{color:white}
-.nav button{
- width:100%;display:block;text-align:left;
- background:transparent;color:#aaa;
- padding:13px 10px;border-radius:7px;
- font-size:15px;margin-bottom:5px;
+button:hover{background:#1ed760;color:#111}
+.search{
+ width:100%;padding:15px;border:0;border-radius:30px;
+ background:#282828;color:white;font-size:16px;
+ outline:none;margin:10px 0 15px
 }
-.nav button:hover,.nav button.active{color:white;background:#282828}
-.sidebar h4{color:#aaa;margin-top:30px}
-.library{color:#aaa;font-size:13px;line-height:2}
-.content{
- background:linear-gradient(#242424,#121212 350px);
- border-radius:10px;padding:22px;
- min-width:0;overflow:hidden;
-}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.round{background:#080808;color:white;border-radius:50%;width:36px;height:36px;font-size:19px}
-.searchbox{
- background:#fff;border-radius:30px;padding:12px 18px;
- display:flex;align-items:center;gap:10px;
- max-width:450px;width:100%;
-}
-.searchbox input{border:0;outline:0;width:100%;font-size:14px}
-.searchbox button{background:none;color:#111;font-size:18px}
-.profile{background:#222;color:white;border-radius:20px;padding:9px 13px}
-.hero{padding:30px 0 20px}
-.hero h1{font-size:32px;margin:0 0 10px}
-.hero p{color:#bbb}
-.chips{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}
-.chips button{
- border-radius:25px;padding:10px 17px;
- background:#333;color:white;
-}
-.chips button.active,.chips button:hover{background:var(--green);color:#000}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin:28px 0 15px}
-.section-title h2{font-size:21px;margin:0}
-.section-title small{color:#aaa}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
 .grid{
  display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
- gap:16px;
+ gap:15px;margin-top:18px
 }
-.card{
- background:var(--card);padding:13px;border-radius:9px;
- min-width:0;transition:.2s;
+.song{
+ background:#181818;padding:12px;border-radius:12px;
+ min-width:0;transition:.2s
 }
-.card:hover{background:#292929;transform:translateY(-3px)}
-.card img{
+.song:hover{background:#252525;transform:translateY(-3px)}
+.song img{
  width:100%;aspect-ratio:1;object-fit:cover;
- border-radius:7px;background:#333;
+ border-radius:8px;background:#282828
 }
-.card h3{font-size:14px;margin:12px 0 5px;overflow-wrap:anywhere}
-.card p{font-size:12px;color:#aaa;line-height:1.4}
-.card-actions{display:flex;gap:7px;margin-top:10px}
-.card-actions button{
- border-radius:30px;padding:9px 13px;
- background:var(--green);color:#000;
+.song h3{
+ font-size:14px;margin:10px 0 5px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 }
-.card-actions .more{background:#333;color:white}
-#status{color:#ccc;padding:15px 0}
+.song p{
+ color:#aaa;font-size:12px;margin:0 0 10px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.song button{padding:9px 12px;font-size:12px}
 .panel{
- background:#181818;border-radius:10px;padding:15px;margin-top:25px;
+ background:#181818;padding:15px;border-radius:12px;
+ margin-top:22px
 }
-.queue-row{
- display:flex;align-items:center;gap:12px;padding:9px;
- border-bottom:1px solid #333;
-}
-.queue-row img{width:42px;height:42px;object-fit:cover;border-radius:5px}
-.queue-row div{flex:1;min-width:0}
-.queue-row b{font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.queue-row small{color:#aaa}
-.queue-row button{background:#333;color:white;padding:8px;border-radius:20px}
+#queueList,#likedList{color:#ccc;font-size:14px}
 .player{
- position:fixed;bottom:0;left:0;width:100%;z-index:20;
- background:#181818;border-top:1px solid #333;
- padding:12px 20px;
- display:grid;grid-template-columns:1fr 1.4fr 1fr;
- align-items:center;gap:15px;
+ position:fixed;bottom:0;left:0;right:0;
+ background:#202020;border-top:1px solid #444;
+ padding:12px 16px;z-index:10
 }
-.now{display:flex;align-items:center;gap:11px;min-width:0}
-.now img{width:53px;height:53px;object-fit:cover;border-radius:5px;background:#333}
-.now div{min-width:0}
-.now b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.now small{color:#aaa;font-size:11px}
-.heart{background:none;color:white;font-size:22px}
-.player-center{text-align:center}
-.controls{display:flex;align-items:center;justify-content:center;gap:14px}
-.controls button{background:none;color:#ddd;font-size:19px}
-.controls #play{background:white;color:black;border-radius:50%;width:36px;height:36px}
-.progress{width:100%;max-width:450px;margin:8px auto 0;display:flex;gap:8px;align-items:center;color:#aaa;font-size:10px}
-input[type=range]{accent-color:var(--green);cursor:pointer}
-#seek{width:100%}
-.volume{display:flex;justify-content:flex-end;align-items:center;gap:8px}
-#volume{width:100px}
-footer{text-align:center;color:#777;padding:30px;font-size:12px}
-.empty{color:#aaa;font-size:13px;padding:15px}
-@media(max-width:750px){
- .app{grid-template-columns:1fr;padding:5px}
- .sidebar{display:none}
- .content{padding:15px}
- .hero h1{font-size:25px}
+.playerTop{
+ display:flex;align-items:center;gap:12px;
+ max-width:1200px;margin:auto
+}
+#cover{width:48px;height:48px;object-fit:cover;border-radius:6px}
+.trackInfo{flex:1;min-width:0}
+#nowTitle{font-size:14px;font-weight:bold;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#nowArtist{font-size:12px;color:#aaa;margin-top:5px}
+.controls{display:flex;align-items:center;gap:5px}
+.controls button{margin:0;padding:9px 11px}
+#playBtn{background:#1ed760;color:#111;font-size:19px}
+.progress{
+ width:100%;max-width:1200px;margin:10px auto 0;
+ display:flex;align-items:center;gap:9px;font-size:11px;color:#aaa
+}
+input[type=range]{accent-color:#1ed760;min-width:0}
+#seek{flex:1}
+#volume{width:85px}
+.status{color:#aaa;font-size:13px;margin-top:12px}
+.hidden{display:none}
+@media(max-width:600px){
+ header{padding:15px}
+ main{padding:13px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .player{grid-template-columns:1fr auto;padding:9px 12px;gap:5px}
- .player-center{grid-column:1/-1;grid-row:2}
- .volume{display:none}
- .now img{width:42px;height:42px}
- .controls{gap:22px}
- body{padding-bottom:145px}
+ .playerTop{gap:7px}
+ .controls{gap:1px}
+ .controls button{padding:8px}
+ #volume{width:60px}
 }
 </style>
 </head>
 
 <body>
-<div class="app">
 
-<aside class="sidebar">
- <div class="logo">🎧 PRAFUL <span>MUSIC</span></div>
+<header>
+ <div class="logo">🎵 PRAFUL MUSIC 2.O</div>
+ <div>🎧</div>
+</header>
 
- <div class="nav">
-  <button class="active" onclick="home()">🏠 Home</button>
-  <button onclick="focusSearch()">🔍 Search</button>
-  <button onclick="showFavorites()">❤️ Liked Songs</button>
-  <button onclick="showQueue()">🎵 Queue</button>
- </div>
+<main>
+ <h2>👋 Discover Music</h2>
 
- <h4>YOUR LIBRARY</h4>
- <div class="library">
-  🎼 Gujarati Music<br>
-  💃 Garba Collection<br>
-  🙏 Bhajan Collection<br>
-  ❤️ Romantic Songs<br>
-  🇮🇳 Hindi Music<br>
-  🔥 Trending Music
- </div>
-</aside>
-
-<main class="content">
- <div class="topbar">
-  <div>
-   <button class="round" onclick="history.back()">‹</button>
-   <button class="round" onclick="history.forward()">›</button>
-  </div>
-  <div class="searchbox">
-   <span>🔍</span>
-   <input id="query" placeholder="What do you want to play?">
-   <button onclick="searchMusic()">➜</button>
-  </div>
-  <button class="profile">P</button>
- </div>
-
- <section class="hero">
-  <h1>Good Music. Good Life. 🎵</h1>
-  <p>Discover music • Listen to audio • Enjoy your world</p>
- </section>
+ <input id="searchInput" class="search"
+ placeholder="🔍 Search songs, artists..."
+ autocomplete="off">
 
  <div class="chips">
-  <button class="active" onclick="quickSearch('Gujarati',this)">Gujarati</button>
-  <button onclick="quickSearch('Garba',this)">💃 Garba</button>
-  <button onclick="quickSearch('Bhajan',this)">🙏 Bhajan</button>
-  <button onclick="quickSearch('Romantic',this)">❤️ Romantic</button>
-  <button onclick="quickSearch('Hindi',this)">Hindi</button>
-  <button onclick="quickSearch('Bollywood',this)">Bollywood</button>
+  <button onclick="home()">🏠 Home</button>
   <button onclick="loadTrending()">🔥 Trending</button>
   <button onclick="loadLatest()">🆕 Latest</button>
+  <button onclick="quickSearch('Gujarati')">ગુજરાતી</button>
+  <button onclick="quickSearch('Garba')">💃 Garba</button>
+  <button onclick="quickSearch('Bhajan')">🙏 Bhajan</button>
+  <button onclick="quickSearch('Romantic Hindi')">❤️ Romantic</button>
+  <button onclick="quickSearch('Hindi')">🇮🇳 Hindi</button>
+  <button onclick="quickSearch('Bollywood')">🎬 Bollywood</button>
  </div>
 
- <div class="section-title">
-  <h2 id="listTitle">🎵 Discover Music</h2>
-  <small id="count"></small>
+ <h2 id="sectionTitle">🔥 Trending Music</h2>
+ <div id="status" class="status">Loading music...</div>
+ <div id="results" class="grid"></div>
+
+ <div class="panel">
+  <h2>❤️ Liked Songs</h2>
+  <div id="likedList">No liked songs yet.</div>
  </div>
 
- <div id="status">⏳ Loading music...</div>
- <div class="grid" id="results"></div>
-
- <div class="panel" id="favPanel">
-  <div class="section-title">
-   <h2>❤️ Liked Songs</h2>
-  </div>
-  <div class="grid" id="favorites"></div>
+ <div class="panel">
+  <h2>📃 Play Queue</h2>
+  <button onclick="clearQueue()">🗑 Clear Queue</button>
+  <div id="queueList">Queue is empty.</div>
  </div>
-
- <div class="panel" id="queuePanel">
-  <div class="section-title">
-   <h2>🎵 Playing Queue</h2>
-   <button class="profile" onclick="clearQueue()">Clear</button>
-  </div>
-  <div id="queue"><div class="empty">Queue is empty.</div></div>
- </div>
-
- <footer>PRAFUL BAMBHANIYA MUSIC 2.O • AUDIO PLAYER</footer>
 </main>
-</div>
 
 <div class="player">
- <div class="now">
-  <img id="cover" alt="Cover">
-  <div>
-   <b id="title">Choose a song</b>
-   <small id="artist">PRAFUL MUSIC</small>
+ <div class="playerTop">
+  <img id="cover" src="" alt="Cover">
+  <div class="trackInfo">
+   <div id="nowTitle">Select a song</div>
+   <div id="nowArtist">PRAFUL MUSIC</div>
   </div>
-  <button class="heart" onclick="toggleFav()">♡</button>
- </div>
 
- <div class="player-center">
   <div class="controls">
    <button onclick="toggleShuffle()" title="Shuffle">🔀</button>
-   <button onclick="previous()">⏮</button>
-   <button id="play" onclick="togglePlay()">▶</button>
-   <button onclick="next()">⏭</button>
+   <button onclick="previous()" title="Previous">⏮</button>
+   <button id="playBtn" onclick="togglePlay()">▶</button>
+   <button onclick="next()" title="Next">⏭</button>
    <button onclick="toggleRepeat()" title="Repeat">🔁</button>
-  </div>
-  <div class="progress">
-   <span id="currentTime">0:00</span>
-   <input type="range" id="seek" min="0" max="100" value="0">
-   <span id="duration">0:00</span>
   </div>
  </div>
 
- <div class="volume">
-  🔊 <input type="range" id="volume" min="0" max="1" step=".01" value=".8">
+ <div class="progress">
+  <span id="currentTime">0:00</span>
+  <input id="seek" type="range" min="0" max="100" value="0">
+  <span id="duration">0:00</span>
+  <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8">
  </div>
 </div>
 
@@ -263,156 +169,187 @@ footer{text-align:center;color:#777;padding:30px;font-size:12px}
 <script>
 "use strict";
 
-/* OFFICIAL AUDIUS DISCOVERY PROVIDER */
-const API="https://discoveryprovider.audius.co/v1";
-const APP="PRAFUL_MUSIC";
-const audio=document.getElementById("audio");
+/* PRAFUL MUSIC 2.O — AUDIO DISCOVERY */
 
-let songs=[];
-let queue=[];
-let currentSong=null;
-let shuffle=false;
-let repeat=false;
+const API = "https://discoveryprovider.audius.co/v1";
+const APP = "PRAFUL_MUSIC";
 
-let favorites=[];
-try{
- favorites=JSON.parse(localStorage.getItem("praful_audius_fav")||"[]");
- if(!Array.isArray(favorites))favorites=[];
-}catch(e){favorites=[];}
+const $ = id => document.getElementById(id);
+const audio = $("audio");
 
-function getKey(){
- return localStorage.getItem("praful_audius_key")||"";
+let songs = [];
+let queue = [];
+let liked = JSON.parse(localStorage.getItem("praful_liked") || "[]");
+let currentSong = null;
+let currentIndex = -1;
+let shuffleMode = false;
+let repeatMode = false;
+let searchTimer = null;
+let requestNumber = 0;
+
+function saveLiked(){
+ localStorage.setItem("praful_liked",JSON.stringify(liked));
 }
 
-async function api(path){
- const headers={};
- if(getKey())headers["x-api-key"]=getKey();
-
- const response=await fetch(API+path,{headers});
- if(!response.ok)throw Error("API Error "+response.status);
- return response.json();
+function formatTime(seconds){
+ if(!Number.isFinite(seconds)) return "0:00";
+ let m=Math.floor(seconds/60);
+ let s=Math.floor(seconds%60);
+ return m+":"+String(s).padStart(2,"0");
 }
 
-function art(s){
- return s.artwork?.["480x480"]||
- s.artwork?.["150x150"]||"";
-}
-
-function setStatus(msg){
- document.getElementById("status").textContent=msg;
+async function apiFetch(path){
+ const response = await fetch(API+path+"&app_name="+APP);
+ if(!response.ok) throw new Error("Music API error: "+response.status);
+ const json = await response.json();
+ return json.data || [];
 }
 
 async function loadSongs(path,title){
- setStatus("⏳ Finding songs...");
- document.getElementById("results").innerHTML="";
- document.getElementById("listTitle").textContent=title;
+ const request = ++requestNumber;
+ $("sectionTitle").textContent=title;
+ $("status").textContent="🎵 Loading music...";
+ $("results").innerHTML="";
 
  try{
-  const data=await api(path);
-  songs=(data.data||[]).filter(s=>s.is_streamable!==false);
+  const data=await apiFetch(path);
+  if(request!==requestNumber) return;
+
+  songs=data.filter(song=>song&&song.id&&song.is_streamable!==false);
   renderSongs();
-  setStatus(songs.length?"🎵 "+songs.length+" songs found":"No songs found.");
-  document.getElementById("count").textContent=songs.length+" tracks";
+
+  $("status").textContent=songs.length
+   ? "🎵 "+songs.length+" songs found"
+   : "No songs found. Try another search.";
  }catch(error){
-  setStatus("❌ "+error.message+" — Please try again.");
+  if(request!==requestNumber) return;
+  $("status").textContent="⚠️ Music load nahi hua. Please try again.";
+  console.error(error);
  }
-}
-
-function searchMusic(){
- const q=document.getElementById("query").value.trim();
- if(!q)return;
- loadSongs("/tracks/search?query="+encodeURIComponent(q)+"&limit=30","🔍 "+q);
-}
-
-function quickSearch(q,btn){
- document.getElementById("query").value=q;
- document.querySelectorAll(".chips button").forEach(b=>b.classList.remove("active"));
- if(btn)btn.classList.add("active");
- searchMusic();
 }
 
 function loadTrending(){
  loadSongs("/tracks/trending?time=week&limit=30","🔥 Trending Music");
 }
 
+function loadLatest(){
+ loadSongs("/tracks/latest?limit=30","🆕 Latest Music");
+}
+
+function home(){
+ loadTrending();
+}
+
+function quickSearch(query){
+ $("searchInput").value=query;
+ searchMusic(query);
+}
+
+function searchMusic(query){
+ query=query.trim();
+ if(!query) return loadTrending();
+
+ const encoded=encodeURIComponent(query);
+ loadSongs(
+  "/tracks/search?query="+encoded+"&limit=30",
+  "🔍 Search: "+query
+ );
+}
+
+$("searchInput").addEventListener("input",()=>{
+ clearTimeout(searchTimer);
+ const value=$("searchInput").value;
+ searchTimer=setTimeout(()=>{
+  if(value.trim()) searchMusic(value);
+  else loadTrending();
+ },700);
+});
+
+$("searchInput").addEventListener("keydown",event=>{
+ if(event.key==="Enter"){
+  clearTimeout(searchTimer);
+  searchMusic($("searchInput").value);
+ }
+});
+
 function renderSongs(){
- const box=document.getElementById("results");
- box.innerHTML="";
+ $("results").innerHTML="";
 
- songs.forEach(song=>{
+ songs.forEach((song,index)=>{
   const card=document.createElement("div");
-  card.className="card";
+  card.className="song";
 
-  const img=document.createElement("img");
-  img.src=art(song);
-  img.alt="Album cover";
-  img.loading="lazy";
+  const image=document.createElement("img");
+  image.src=song.artwork?.["480x480"] ||
+            song.artwork?.["150x150"] || "";
+  image.alt="Album cover";
+  image.loading="lazy";
 
-  const name=document.createElement("h3");
-  name.textContent=song.title||"Unknown Track";
+  const title=document.createElement("h3");
+  title.textContent=song.title || "Unknown Song";
 
   const artist=document.createElement("p");
-  artist.textContent=song.user?.name||"Audius Artist";
-
-  const actions=document.createElement("div");
-  actions.className="card-actions";
+  artist.textContent=song.user?.name || "Unknown Artist";
 
   const play=document.createElement("button");
   play.textContent="▶ Play";
   play.onclick=()=>playSong(song);
 
   const add=document.createElement("button");
-  add.className="more";
-  add.textContent="＋";
-  add.title="Add to Queue";
-  add.onclick=()=>addQueue(song);
+  add.textContent="➕ Queue";
+  add.onclick=()=>addToQueue(song);
 
-  actions.append(play,add);
-  card.append(img,name,artist,actions);
-  box.append(card);
+  const like=document.createElement("button");
+  like.textContent=isLiked(song.id)?"❤️":"♡";
+  like.onclick=()=>{
+   toggleLike(song);
+   like.textContent=isLiked(song.id)?"❤️":"♡";
+  };
+
+  card.append(image,title,artist,play,add,like);
+  $("results").appendChild(card);
  });
 }
 
-async function playSong(song){
- if(!song)return;
+function playSong(song){
+ if(!song) return;
  currentSong=song;
+ currentIndex=songs.findIndex(item=>item.id===song.id);
 
- document.getElementById("title").textContent=song.title||"Unknown";
- document.getElementById("artist").textContent=song.user?.name||"Audius Artist";
- document.getElementById("cover").src=art(song);
- document.getElementById("play").textContent="⏳";
+ $("nowTitle").textContent=song.title || "Unknown Song";
+ $("nowArtist").textContent=song.user?.name || "Unknown Artist";
+ $("cover").src=song.artwork?.["150x150"] ||
+                song.artwork?.["480x480"] || "";
 
- audio.pause();
-
- let stream=API+"/tracks/"+encodeURIComponent(song.id)+
- "/stream?app_name="+encodeURIComponent(APP);
-
- if(getKey())stream+="&api_key="+encodeURIComponent(getKey());
+ const stream=API+"/tracks/"+song.id+
+  "/stream?app_name="+APP;
 
  audio.src=stream;
- audio.load();
+ audio.play().then(()=>{
+  $("playBtn").textContent="⏸";
+ }).catch(error=>{
+  $("status").textContent="⚠️ This track could not be played.";
+  console.error(error);
+ });
 
- try{
-  await audio.play();
- }catch(e){
-  document.getElementById("play").textContent="▶";
-  setStatus("આ ગીત ચલાવી શકાયું નથી. બીજું ગીત અજમાવો.");
- }
+ renderQueue();
 }
 
 function togglePlay(){
- if(!currentSong){
-  if(songs.length)playSong(songs[0]);
-  return;
+ if(!audio.src) return;
+ if(audio.paused){
+  audio.play();
+  $("playBtn").textContent="⏸";
+ }else{
+  audio.pause();
+  $("playBtn").textContent="▶";
  }
- if(audio.paused)audio.play().catch(()=>{});
- else audio.pause();
 }
 
 function next(){
- if(repeat&&currentSong){
+ if(repeatMode && currentSong){
   audio.currentTime=0;
-  audio.play().catch(()=>{});
+  audio.play();
   return;
  }
 
@@ -422,13 +359,15 @@ function next(){
   return;
  }
 
- if(!songs.length)return;
+ if(!songs.length) return;
 
- let i=songs.findIndex(s=>s.id===currentSong?.id);
- if(shuffle)i=Math.floor(Math.random()*songs.length);
- else i=(i+1)%songs.length;
-
- playSong(songs[i]);
+ let index;
+ if(shuffleMode){
+  index=Math.floor(Math.random()*songs.length);
+ }else{
+  index=(currentIndex+1)%songs.length;
+ }
+ playSong(songs[index]);
 }
 
 function previous(){
@@ -436,69 +375,43 @@ function previous(){
   audio.currentTime=0;
   return;
  }
- if(!songs.length)return;
- let i=songs.findIndex(s=>s.id===currentSong?.id);
- i=(i-1+songs.length)%songs.length;
- playSong(songs[i]);
+ if(!songs.length) return;
+ let index=currentIndex-1;
+ if(index<0) index=songs.length-1;
+ playSong(songs[index]);
 }
 
+audio.addEventListener("ended",next);
+
+audio.addEventListener("play",()=>{
+ $("playBtn").textContent="⏸";
+});
+
+audio.addEventListener("pause",()=>{
+ $("playBtn").textContent="▶";
+});
+
 function toggleShuffle(){
- shuffle=!shuffle;
- setStatus(shuffle?"🔀 Shuffle ON":"🔀 Shuffle OFF");
+ shuffleMode=!shuffleMode;
+ $("status").textContent=shuffleMode
+  ?"🔀 Shuffle ON":"🔀 Shuffle OFF";
 }
 
 function toggleRepeat(){
- repeat=!repeat;
- setStatus(repeat?"🔁 Repeat ON":"🔁 Repeat OFF");
+ repeatMode=!repeatMode;
+ $("status").textContent=repeatMode
+  ?"🔁 Repeat ON":"🔁 Repeat OFF";
 }
 
-function addQueue(song){
+function addToQueue(song){
+ if(!song) return;
  queue.push(song);
  renderQueue();
- setStatus("＋ Added to queue");
 }
 
-function renderQueue(){
- const box=document.getElementById("queue");
- box.innerHTML="";
-
- if(!queue.length){
-  box.innerHTML='<div class="empty">Queue is empty.</div>';
-  return;
- }
-
- queue.forEach((song,i)=>{
-  const row=document.createElement("div");
-  row.className="queue-row";
-
-  const img=document.createElement("img");
-  img.src=art(song);
-
-  const info=document.createElement("div");
-  const name=document.createElement("b");
-  name.textContent=song.title||"Unknown";
-  const artist=document.createElement("small");
-  artist.textContent=song.user?.name||"Audius Artist";
-  info.append(name,artist);
-
-  const play=document.createElement("button");
-  play.textContent="▶";
-  play.onclick=()=>{
-   queue.splice(i,1);
-   playSong(song);
-   renderQueue();
-  };
-
-  const remove=document.createElement("button");
-  remove.textContent="✕";
-  remove.onclick=()=>{
-   queue.splice(i,1);
-   renderQueue();
-  };
-
-  row.append(img,info,play,remove);
-  box.append(row);
- });
+function removeFromQueue(index){
+ queue.splice(index,1);
+ renderQueue();
 }
 
 function clearQueue(){
@@ -506,645 +419,105 @@ function clearQueue(){
  renderQueue();
 }
 
-function toggleFav(){
- if(!currentSong)return;
-
- const i=favorites.findIndex(s=>s.id===currentSong.id);
- if(i>=0)favorites.splice(i,1);
- else favorites.push(currentSong);
-
- localStorage.setItem("praful_audius_fav",JSON.stringify(favorites));
- renderFav();
-}
-
-function renderFav(){
- const box=document.getElementById("favorites");
+function renderQueue(){
+ const box=$("queueList");
  box.innerHTML="";
 
- if(!favorites.length){
-  box.innerHTML='<div class="empty">No liked songs yet.</div>';
+ if(!queue.length){
+  box.textContent="Queue is empty.";
   return;
  }
 
- favorites.forEach(song=>{
-  const card=document.createElement("div");
-  card.className="card";
+ queue.forEach((song,index)=>{
+  const row=document.createElement("div");
+  row.style.padding="9px";
+  row.style.borderBottom="1px solid #333";
 
-  const img=document.createElement("img");
-  img.src=art(song);
-
-  const name=document.createElement("h3");
-  name.textContent=song.title||"Unknown";
+  const name=document.createElement("span");
+  name.textContent=(index+1)+". "+song.title;
 
   const play=document.createElement("button");
-  play.textContent="▶ Play";
-  play.onclick=()=>playSong(song);
-
-  const remove=document.createElement("button");
-  remove.className="more";
-  remove.textContent="♡";
-  remove.onclick=()=>{
-   favorites=favorites.filter(s=>s.id!==song.id);
-   localStorage.setItem("praful_audius_fav",JSON.stringify(favorites));
-   renderFav();
+  play.textContent="▶";
+  play.onclick=()=>{
+   queue.splice(index,1);
+   playSong(song);
+   renderQueue();
   };
 
-  const actions=document.createElement("div");
-  actions.className="card-actions";
-  actions.append(play,remove);
+  const remove=document.createElement("button");
+  remove.textContent="✖";
+  remove.onclick=()=>removeFromQueue(index);
 
-  card.append(img,name,actions);
-  box.append(card);
+  row.append(name,play,remove);
+  box.appendChild(row);
  });
 }
 
-function home(){
- document.getElementById("listTitle").textContent="🎵 Discover Music";
- window.scrollTo({top:0,behavior:"smooth"});
+function isLiked(id){
+ return liked.some(song=>song.id===id);
 }
 
-function focusSearch(){
- document.getElementById("query").focus();
+function toggleLike(song){
+ if(isLiked(song.id)){
+  liked=liked.filter(item=>item.id!==song.id);
+ }else{
+  liked.push(song);
+ }
+ saveLiked();
+ renderLiked();
 }
 
-function showFavorites(){
- document.getElementById("favPanel").scrollIntoView({behavior:"smooth"});
+function renderLiked(){
+ const box=$("likedList");
+ box.innerHTML="";
+
+ if(!liked.length){
+  box.textContent="No liked songs yet.";
+  return;
+ }
+
+ liked.forEach(song=>{
+  const row=document.createElement("div");
+  row.style.padding="9px";
+  row.style.borderBottom="1px solid #333";
+
+  const name=document.createElement("span");
+  name.textContent=song.title+" — "+(song.user?.name||"");
+
+  const play=document.createElement("button");
+  play.textContent="▶";
+  play.onclick=()=>playSong(song);
+
+  const remove=document.createElement("button");
+  remove.textContent="💔";
+  remove.onclick=()=>toggleLike(song);
+
+  row.append(name,play,remove);
+  box.appendChild(row);
+ });
 }
 
-function showQueue(){
- document.getElementById("queuePanel").scrollIntoView({behavior:"smooth"});
-}
-
-function timeFormat(seconds){
- if(!Number.isFinite(seconds))return "0:00";
- let m=Math.floor(seconds/60);
- let s=Math.floor(seconds%60);
- return m+":"+String(s).padStart(2,"0");
-}
-
-audio.addEventListener("play",()=>{
- document.getElementById("play").textContent="Ⅱ";
+$("seek").addEventListener("input",()=>{
+ if(audio.duration){
+  audio.currentTime=(Number($("seek").value)/100)*audio.duration;
+ }
 });
-audio.addEventListener("pause",()=>{
- document.getElementById("play").textContent="▶";
-});
-audio.addEventListener("ended",next);
 
 audio.addEventListener("timeupdate",()=>{
- document.getElementById("currentTime").textContent=timeFormat(audio.currentTime);
- document.getElementById("duration").textContent=timeFormat(audio.duration);
-
- if(Number.isFinite(audio.duration)&&audio.duration>0){
-  document.getElementById("seek").value=(audio.currentTime/audio.duration)*100;
- }
+ if(!audio.duration) return;
+ $("seek").value=(audio.currentTime/audio.duration)*100;
+ $("currentTime").textContent=formatTime(audio.currentTime);
+ $("duration").textContent=formatTime(audio.duration);
 });
 
-document.getElementById("seek").addEventListener("input",e=>{
- if(Number.isFinite(audio.duration)){
-  audio.currentTime=(Number(e.target.value)/100)*audio.duration;
- }
+$("volume").addEventListener("input",()=>{
+ audio.volume=Number($("volume").value);
 });
 
-document.getElementById("volume").addEventListener("input",e=>{
- audio.volume=Number(e.target.value);
-});
+audio.volume=0.8;
 
-document.getElementById("query").addEventListener("keydown",e=>{
- if(e.key==="Enter")searchMusic();
-});
-
-audio.volume=.8;
-renderFav();
+renderLiked();
 renderQueue();
-loadSongs("/tracks/search?query=Gujarati&limit=30","🎵 Gujarati Music");
- 
-"use strict";
-
-/* PRAFUL MUSIC 2.O — AUTO MUSIC SYSTEM */
-const API = "https://discoveryprovider.audius.co/v1";
-const APP = "PRAFUL_MUSIC";
-const audio = document.getElementById("audio");
-
-let songs = [];
-let queue = [];
-let currentSong = null;
-let shuffle = false;
-let repeat = false;
-let searchTimer = null;
-let requestNumber = 0;
-
-let favorites = [];
-try {
-  favorites = JSON.parse(
-    localStorage.getItem("praful_audius_fav") || "[]"
-  );
-  if (!Array.isArray(favorites)) favorites = [];
-} catch {
-  favorites = [];
-}
-
-function getKey() {
-  return localStorage.getItem("praful_audius_key") || "";
-}
-
-async function api(path) {
-  const headers = {};
-  if (getKey()) headers["x-api-key"] = getKey();
-
-  const response = await fetch(API + path, {
-    headers,
-    signal: AbortSignal.timeout(15000)
-  });
-
-  if (!response.ok) {
-    throw new Error("Music API Error: " + response.status);
-  }
-
-  return response.json();
-}
-
-function art(song) {
-  return song.artwork?.["480x480"] ||
-         song.artwork?.["150x150"] ||
-         "";
-}
-
-function setStatus(message) {
-  document.getElementById("status").textContent = message;
-}
-
-function setTitle(title) {
-  document.getElementById("listTitle").textContent = title;
-}
-
-/* AUTO MUSIC LOADER */
-async function loadSongs(path, title) {
-  const thisRequest = ++requestNumber;
-
-  setTitle(title);
-  setStatus("⏳ Loading music...");
-  document.getElementById("results").innerHTML = "";
-
-  try {
-    const data = await api(path);
-
-    if (thisRequest !== requestNumber) return;
-
-    songs = (data.data || []).filter(song =>
-      song.is_streamable !== false && song.id
-    );
-
-    renderSongs();
-
-    document.getElementById("count").textContent =
-      songs.length + " tracks";
-
-    setStatus(
-      songs.length
-        ? "🎵 " + songs.length + " songs found"
-        : "No songs found. Try another search."
-    );
-
-  } catch (error) {
-    if (thisRequest !== requestNumber) return;
-    setStatus("❌ Music load failed. Please try again.");
-  }
-}
-
-/* AUTO SEARCH */
-function searchMusic() {
-  const q = document.getElementById("query").value.trim();
-  if (!q) return;
-
-  loadSongs(
-    "/tracks/search?query=" + encodeURIComponent(q) + "&limit=30",
-    "🔍 " + q
-  );
-}
-
-/* SEARCH WHILE TYPING */
-document.getElementById("query").addEventListener("input", () => {
-  clearTimeout(searchTimer);
-
-  const q = document.getElementById("query").value.trim();
-
-  if (q.length < 2) return;
-
-  searchTimer = setTimeout(() => {
-    searchMusic();
-  }, 700);
-});
-
-document.getElementById("query").addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    clearTimeout(searchTimer);
-    searchMusic();
-  }
-});
-
-function quickSearch(query, button) {
-  document.getElementById("query").value = query;
-
-  document.querySelectorAll(".chips button").forEach(btn =>
-    btn.classList.remove("active")
-  );
-
-  if (button) button.classList.add("active");
-
-  searchMusic();
-}
-
-/* TRENDING MUSIC */
-function loadTrending() {
-  loadSongs(
-    "/tracks/trending?time=week&limit=30",
-    "🔥 Trending Music"
-  );
-}
-
-/* LATEST MUSIC */
-function loadLatest() {
-  loadSongs(
-    "/tracks/latest?limit=30",
-    "🆕 Latest Music"
-  );
-}
-
-/* AUTO HOME */
-function home() {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-
-  loadSongs(
-    "/tracks/trending?time=week&limit=30",
-    "🎵 Discover Music"
-  );
-}
-
-function renderSongs() {
-  const box = document.getElementById("results");
-  box.innerHTML = "";
-
-  songs.forEach(song => {
-    const card = document.createElement("div");
-    card.className = "card";
-
-    const img = document.createElement("img");
-    img.src = art(song);
-    img.alt = "Album cover";
-    img.loading = "lazy";
-
-    const name = document.createElement("h3");
-    name.textContent = song.title || "Unknown Track";
-
-    const artist = document.createElement("p");
-    artist.textContent = song.user?.name || "Audius Artist";
-
-    const actions = document.createElement("div");
-    actions.className = "card-actions";
-
-    const play = document.createElement("button");
-    play.textContent = "▶ Play";
-    play.onclick = () => playSong(song);
-
-    const add = document.createElement("button");
-    add.className = "more";
-    add.textContent = "＋";
-    add.title = "Add to Queue";
-    add.onclick = () => addQueue(song);
-
-    actions.append(play, add);
-    card.append(img, name, artist, actions);
-    box.append(card);
-  });
-}
-
-/* AUDIO PLAY */
-async function playSong(song) {
-  if (!song) return;
-
-  currentSong = song;
-
-  document.getElementById("title").textContent =
-    song.title || "Unknown Track";
-
-  document.getElementById("artist").textContent =
-    song.user?.name || "Audius Artist";
-
-  document.getElementById("cover").src = art(song);
-  document.getElementById("play").textContent = "⏳";
-
-  audio.pause();
-
-  let stream =
-    API + "/tracks/" + encodeURIComponent(song.id) +
-    "/stream?app_name=" + encodeURIComponent(APP);
-
-  if (getKey()) {
-    stream += "&api_key=" + encodeURIComponent(getKey());
-  }
-
-  audio.src = stream;
-  audio.load();
-
-  try {
-    await audio.play();
-    updateHeart();
-    setStatus("▶ Now Playing: " + (song.title || "Music"));
-  } catch (error) {
-    document.getElementById("play").textContent = "▶";
-    setStatus("❌ આ ગીત અત્યારે ચલાવી શકાયું નથી.");
-  }
-}
-
-function togglePlay() {
-  if (!currentSong) {
-    if (songs.length) playSong(songs[0]);
-    return;
-  }
-
-  if (audio.paused) {
-    audio.play().catch(() =>
-      setStatus("Play માટે ફરી બટન દબાવો.")
-    );
-  } else {
-    audio.pause();
-  }
-}
-
-/* AUTO NEXT */
-function next() {
-  if (repeat && currentSong) {
-    audio.currentTime = 0;
-    audio.play().catch(() => {});
-    return;
-  }
-
-  if (queue.length) {
-    const song = queue.shift();
-    renderQueue();
-    playSong(song);
-    return;
-  }
-
-  if (!songs.length) return;
-
-  let index = songs.findIndex(
-    song => song.id === currentSong?.id
-  );
-
-  if (shuffle) {
-    const choices = songs.filter(
-      song => song.id !== currentSong?.id
-    );
-
-    if (!choices.length) {
-      playSong(songs[0]);
-      return;
-    }
-
-    playSong(choices[Math.floor(Math.random() * choices.length)]);
-    return;
-  }
-
-  index = (index + 1) % songs.length;
-  playSong(songs[index]);
-}
-
-function previous() {
-  if (audio.currentTime > 3) {
-    audio.currentTime = 0;
-    return;
-  }
-
-  if (!songs.length) return;
-
-  let index = songs.findIndex(
-    song => song.id === currentSong?.id
-  );
-
-  index = (index - 1 + songs.length) % songs.length;
-  playSong(songs[index]);
-}
-
-function toggleShuffle() {
-  shuffle = !shuffle;
-  setStatus(shuffle ? "🔀 Shuffle ON" : "🔀 Shuffle OFF");
-}
-
-function toggleRepeat() {
-  repeat = !repeat;
-  setStatus(repeat ? "🔁 Repeat ON" : "🔁 Repeat OFF");
-}
-
-/* QUEUE */
-function addQueue(song) {
-  if (!song) return;
-
-  queue.push(song);
-  renderQueue();
-  setStatus("＋ Added to Queue");
-}
-
-function renderQueue() {
-  const box = document.getElementById("queue");
-  box.innerHTML = "";
-
-  if (!queue.length) {
-    box.innerHTML =
-      '<div class="empty">Queue is empty.</div>';
-    return;
-  }
-
-  queue.forEach((song, index) => {
-    const row = document.createElement("div");
-    row.className = "queue-row";
-
-    const img = document.createElement("img");
-    img.src = art(song);
-
-    const info = document.createElement("div");
-
-    const name = document.createElement("b");
-    name.textContent = song.title || "Unknown";
-
-    const artist = document.createElement("small");
-    artist.textContent = song.user?.name || "Audius Artist";
-
-    info.append(name, artist);
-
-    const play = document.createElement("button");
-    play.textContent = "▶";
-    play.onclick = () => {
-      queue.splice(index, 1);
-      renderQueue();
-      playSong(song);
-    };
-
-    const remove = document.createElement("button");
-    remove.textContent = "✕";
-    remove.onclick = () => {
-      queue.splice(index, 1);
-      renderQueue();
-    };
-
-    row.append(img, info, play, remove);
-    box.append(row);
-  });
-}
-
-function clearQueue() {
-  queue = [];
-  renderQueue();
-}
-
-/* FAVORITES */
-function saveFavorites() {
-  localStorage.setItem(
-    "praful_audius_fav",
-    JSON.stringify(favorites)
-  );
-}
-
-function toggleFav() {
-  if (!currentSong) return;
-
-  const index = favorites.findIndex(
-    song => song.id === currentSong.id
-  );
-
-  if (index >= 0) {
-    favorites.splice(index, 1);
-  } else {
-    favorites.push(currentSong);
-  }
-
-  saveFavorites();
-  renderFav();
-  updateHeart();
-}
-
-function updateHeart() {
-  const liked = favorites.some(
-    song => song.id === currentSong?.id
-  );
-
-  document.querySelector(".heart").textContent =
-    liked ? "♥" : "♡";
-}
-
-function renderFav() {
-  const box = document.getElementById("favorites");
-  box.innerHTML = "";
-
-  if (!favorites.length) {
-    box.innerHTML =
-      '<div class="empty">No liked songs yet.</div>';
-    return;
-  }
-
-  favorites.forEach(song => {
-    const card = document.createElement("div");
-    card.className = "card";
-
-    const img = document.createElement("img");
-    img.src = art(song);
-
-    const name = document.createElement("h3");
-    name.textContent = song.title || "Unknown";
-
-    const actions = document.createElement("div");
-    actions.className = "card-actions";
-
-    const play = document.createElement("button");
-    play.textContent = "▶ Play";
-    play.onclick = () => playSong(song);
-
-    const remove = document.createElement("button");
-    remove.className = "more";
-    remove.textContent = "♥";
-    remove.onclick = () => {
-      favorites = favorites.filter(
-        item => item.id !== song.id
-      );
-
-      saveFavorites();
-      renderFav();
-      updateHeart();
-    };
-
-    actions.append(play, remove);
-    card.append(img, name, actions);
-    box.append(card);
-  });
-}
-
-/* NAVIGATION */
-function focusSearch() {
-  document.getElementById("query").focus();
-}
-
-function showFavorites() {
-  document.getElementById("favPanel")
-    .scrollIntoView({ behavior: "smooth" });
-}
-
-function showQueue() {
-  document.getElementById("queuePanel")
-    .scrollIntoView({ behavior: "smooth" });
-}
-
-/* PLAYER TIME */
-function timeFormat(seconds) {
-  if (!Number.isFinite(seconds)) return "0:00";
-
-  const minutes = Math.floor(seconds / 60);
-  const remaining = Math.floor(seconds % 60);
-
-  return minutes + ":" +
-    String(remaining).padStart(2, "0");
-}
-
-audio.addEventListener("play", () => {
-  document.getElementById("play").textContent = "Ⅱ";
-});
-
-audio.addEventListener("pause", () => {
-  document.getElementById("play").textContent = "▶";
-});
-
-audio.addEventListener("ended", next);
-
-audio.addEventListener("timeupdate", () => {
-  document.getElementById("currentTime").textContent =
-    timeFormat(audio.currentTime);
-
-  document.getElementById("duration").textContent =
-    timeFormat(audio.duration);
-
-  if (Number.isFinite(audio.duration) && audio.duration > 0) {
-    document.getElementById("seek").value =
-      (audio.currentTime / audio.duration) * 100;
-  }
-});
-
-document.getElementById("seek").addEventListener("input", event => {
-  if (Number.isFinite(audio.duration)) {
-    audio.currentTime =
-      (Number(event.target.value) / 100) * audio.duration;
-  }
-});
-
-document.getElementById("volume").addEventListener("input", event => {
-  audio.volume = Number(event.target.value);
-});
-
-/* INITIAL SETTINGS */
-audio.volume = 0.8;
-
-renderFav();
-renderQueue();
-
-/* AUTO DISCOVER ON OPEN */
 loadTrending();
 
 </script>
