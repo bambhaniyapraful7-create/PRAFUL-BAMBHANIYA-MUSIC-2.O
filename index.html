@@ -616,6 +616,536 @@ audio.volume=.8;
 renderFav();
 renderQueue();
 loadSongs("/tracks/search?query=Gujarati&limit=30","🎵 Gujarati Music");
+ 
+"use strict";
+
+/* PRAFUL MUSIC 2.O — AUTO MUSIC SYSTEM */
+const API = "https://discoveryprovider.audius.co/v1";
+const APP = "PRAFUL_MUSIC";
+const audio = document.getElementById("audio");
+
+let songs = [];
+let queue = [];
+let currentSong = null;
+let shuffle = false;
+let repeat = false;
+let searchTimer = null;
+let requestNumber = 0;
+
+let favorites = [];
+try {
+  favorites = JSON.parse(
+    localStorage.getItem("praful_audius_fav") || "[]"
+  );
+  if (!Array.isArray(favorites)) favorites = [];
+} catch {
+  favorites = [];
+}
+
+function getKey() {
+  return localStorage.getItem("praful_audius_key") || "";
+}
+
+async function api(path) {
+  const headers = {};
+  if (getKey()) headers["x-api-key"] = getKey();
+
+  const response = await fetch(API + path, {
+    headers,
+    signal: AbortSignal.timeout(15000)
+  });
+
+  if (!response.ok) {
+    throw new Error("Music API Error: " + response.status);
+  }
+
+  return response.json();
+}
+
+function art(song) {
+  return song.artwork?.["480x480"] ||
+         song.artwork?.["150x150"] ||
+         "";
+}
+
+function setStatus(message) {
+  document.getElementById("status").textContent = message;
+}
+
+function setTitle(title) {
+  document.getElementById("listTitle").textContent = title;
+}
+
+/* AUTO MUSIC LOADER */
+async function loadSongs(path, title) {
+  const thisRequest = ++requestNumber;
+
+  setTitle(title);
+  setStatus("⏳ Loading music...");
+  document.getElementById("results").innerHTML = "";
+
+  try {
+    const data = await api(path);
+
+    if (thisRequest !== requestNumber) return;
+
+    songs = (data.data || []).filter(song =>
+      song.is_streamable !== false && song.id
+    );
+
+    renderSongs();
+
+    document.getElementById("count").textContent =
+      songs.length + " tracks";
+
+    setStatus(
+      songs.length
+        ? "🎵 " + songs.length + " songs found"
+        : "No songs found. Try another search."
+    );
+
+  } catch (error) {
+    if (thisRequest !== requestNumber) return;
+    setStatus("❌ Music load failed. Please try again.");
+  }
+}
+
+/* AUTO SEARCH */
+function searchMusic() {
+  const q = document.getElementById("query").value.trim();
+  if (!q) return;
+
+  loadSongs(
+    "/tracks/search?query=" + encodeURIComponent(q) + "&limit=30",
+    "🔍 " + q
+  );
+}
+
+/* SEARCH WHILE TYPING */
+document.getElementById("query").addEventListener("input", () => {
+  clearTimeout(searchTimer);
+
+  const q = document.getElementById("query").value.trim();
+
+  if (q.length < 2) return;
+
+  searchTimer = setTimeout(() => {
+    searchMusic();
+  }, 700);
+});
+
+document.getElementById("query").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    clearTimeout(searchTimer);
+    searchMusic();
+  }
+});
+
+function quickSearch(query, button) {
+  document.getElementById("query").value = query;
+
+  document.querySelectorAll(".chips button").forEach(btn =>
+    btn.classList.remove("active")
+  );
+
+  if (button) button.classList.add("active");
+
+  searchMusic();
+}
+
+/* TRENDING MUSIC */
+function loadTrending() {
+  loadSongs(
+    "/tracks/trending?time=week&limit=30",
+    "🔥 Trending Music"
+  );
+}
+
+/* LATEST MUSIC */
+function loadLatest() {
+  loadSongs(
+    "/tracks/latest?limit=30",
+    "🆕 Latest Music"
+  );
+}
+
+/* AUTO HOME */
+function home() {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  loadSongs(
+    "/tracks/trending?time=week&limit=30",
+    "🎵 Discover Music"
+  );
+}
+
+function renderSongs() {
+  const box = document.getElementById("results");
+  box.innerHTML = "";
+
+  songs.forEach(song => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const img = document.createElement("img");
+    img.src = art(song);
+    img.alt = "Album cover";
+    img.loading = "lazy";
+
+    const name = document.createElement("h3");
+    name.textContent = song.title || "Unknown Track";
+
+    const artist = document.createElement("p");
+    artist.textContent = song.user?.name || "Audius Artist";
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    const play = document.createElement("button");
+    play.textContent = "▶ Play";
+    play.onclick = () => playSong(song);
+
+    const add = document.createElement("button");
+    add.className = "more";
+    add.textContent = "＋";
+    add.title = "Add to Queue";
+    add.onclick = () => addQueue(song);
+
+    actions.append(play, add);
+    card.append(img, name, artist, actions);
+    box.append(card);
+  });
+}
+
+/* AUDIO PLAY */
+async function playSong(song) {
+  if (!song) return;
+
+  currentSong = song;
+
+  document.getElementById("title").textContent =
+    song.title || "Unknown Track";
+
+  document.getElementById("artist").textContent =
+    song.user?.name || "Audius Artist";
+
+  document.getElementById("cover").src = art(song);
+  document.getElementById("play").textContent = "⏳";
+
+  audio.pause();
+
+  let stream =
+    API + "/tracks/" + encodeURIComponent(song.id) +
+    "/stream?app_name=" + encodeURIComponent(APP);
+
+  if (getKey()) {
+    stream += "&api_key=" + encodeURIComponent(getKey());
+  }
+
+  audio.src = stream;
+  audio.load();
+
+  try {
+    await audio.play();
+    updateHeart();
+    setStatus("▶ Now Playing: " + (song.title || "Music"));
+  } catch (error) {
+    document.getElementById("play").textContent = "▶";
+    setStatus("❌ આ ગીત અત્યારે ચલાવી શકાયું નથી.");
+  }
+}
+
+function togglePlay() {
+  if (!currentSong) {
+    if (songs.length) playSong(songs[0]);
+    return;
+  }
+
+  if (audio.paused) {
+    audio.play().catch(() =>
+      setStatus("Play માટે ફરી બટન દબાવો.")
+    );
+  } else {
+    audio.pause();
+  }
+}
+
+/* AUTO NEXT */
+function next() {
+  if (repeat && currentSong) {
+    audio.currentTime = 0;
+    audio.play().catch(() => {});
+    return;
+  }
+
+  if (queue.length) {
+    const song = queue.shift();
+    renderQueue();
+    playSong(song);
+    return;
+  }
+
+  if (!songs.length) return;
+
+  let index = songs.findIndex(
+    song => song.id === currentSong?.id
+  );
+
+  if (shuffle) {
+    const choices = songs.filter(
+      song => song.id !== currentSong?.id
+    );
+
+    if (!choices.length) {
+      playSong(songs[0]);
+      return;
+    }
+
+    playSong(choices[Math.floor(Math.random() * choices.length)]);
+    return;
+  }
+
+  index = (index + 1) % songs.length;
+  playSong(songs[index]);
+}
+
+function previous() {
+  if (audio.currentTime > 3) {
+    audio.currentTime = 0;
+    return;
+  }
+
+  if (!songs.length) return;
+
+  let index = songs.findIndex(
+    song => song.id === currentSong?.id
+  );
+
+  index = (index - 1 + songs.length) % songs.length;
+  playSong(songs[index]);
+}
+
+function toggleShuffle() {
+  shuffle = !shuffle;
+  setStatus(shuffle ? "🔀 Shuffle ON" : "🔀 Shuffle OFF");
+}
+
+function toggleRepeat() {
+  repeat = !repeat;
+  setStatus(repeat ? "🔁 Repeat ON" : "🔁 Repeat OFF");
+}
+
+/* QUEUE */
+function addQueue(song) {
+  if (!song) return;
+
+  queue.push(song);
+  renderQueue();
+  setStatus("＋ Added to Queue");
+}
+
+function renderQueue() {
+  const box = document.getElementById("queue");
+  box.innerHTML = "";
+
+  if (!queue.length) {
+    box.innerHTML =
+      '<div class="empty">Queue is empty.</div>';
+    return;
+  }
+
+  queue.forEach((song, index) => {
+    const row = document.createElement("div");
+    row.className = "queue-row";
+
+    const img = document.createElement("img");
+    img.src = art(song);
+
+    const info = document.createElement("div");
+
+    const name = document.createElement("b");
+    name.textContent = song.title || "Unknown";
+
+    const artist = document.createElement("small");
+    artist.textContent = song.user?.name || "Audius Artist";
+
+    info.append(name, artist);
+
+    const play = document.createElement("button");
+    play.textContent = "▶";
+    play.onclick = () => {
+      queue.splice(index, 1);
+      renderQueue();
+      playSong(song);
+    };
+
+    const remove = document.createElement("button");
+    remove.textContent = "✕";
+    remove.onclick = () => {
+      queue.splice(index, 1);
+      renderQueue();
+    };
+
+    row.append(img, info, play, remove);
+    box.append(row);
+  });
+}
+
+function clearQueue() {
+  queue = [];
+  renderQueue();
+}
+
+/* FAVORITES */
+function saveFavorites() {
+  localStorage.setItem(
+    "praful_audius_fav",
+    JSON.stringify(favorites)
+  );
+}
+
+function toggleFav() {
+  if (!currentSong) return;
+
+  const index = favorites.findIndex(
+    song => song.id === currentSong.id
+  );
+
+  if (index >= 0) {
+    favorites.splice(index, 1);
+  } else {
+    favorites.push(currentSong);
+  }
+
+  saveFavorites();
+  renderFav();
+  updateHeart();
+}
+
+function updateHeart() {
+  const liked = favorites.some(
+    song => song.id === currentSong?.id
+  );
+
+  document.querySelector(".heart").textContent =
+    liked ? "♥" : "♡";
+}
+
+function renderFav() {
+  const box = document.getElementById("favorites");
+  box.innerHTML = "";
+
+  if (!favorites.length) {
+    box.innerHTML =
+      '<div class="empty">No liked songs yet.</div>';
+    return;
+  }
+
+  favorites.forEach(song => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const img = document.createElement("img");
+    img.src = art(song);
+
+    const name = document.createElement("h3");
+    name.textContent = song.title || "Unknown";
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    const play = document.createElement("button");
+    play.textContent = "▶ Play";
+    play.onclick = () => playSong(song);
+
+    const remove = document.createElement("button");
+    remove.className = "more";
+    remove.textContent = "♥";
+    remove.onclick = () => {
+      favorites = favorites.filter(
+        item => item.id !== song.id
+      );
+
+      saveFavorites();
+      renderFav();
+      updateHeart();
+    };
+
+    actions.append(play, remove);
+    card.append(img, name, actions);
+    box.append(card);
+  });
+}
+
+/* NAVIGATION */
+function focusSearch() {
+  document.getElementById("query").focus();
+}
+
+function showFavorites() {
+  document.getElementById("favPanel")
+    .scrollIntoView({ behavior: "smooth" });
+}
+
+function showQueue() {
+  document.getElementById("queuePanel")
+    .scrollIntoView({ behavior: "smooth" });
+}
+
+/* PLAYER TIME */
+function timeFormat(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+
+  const minutes = Math.floor(seconds / 60);
+  const remaining = Math.floor(seconds % 60);
+
+  return minutes + ":" +
+    String(remaining).padStart(2, "0");
+}
+
+audio.addEventListener("play", () => {
+  document.getElementById("play").textContent = "Ⅱ";
+});
+
+audio.addEventListener("pause", () => {
+  document.getElementById("play").textContent = "▶";
+});
+
+audio.addEventListener("ended", next);
+
+audio.addEventListener("timeupdate", () => {
+  document.getElementById("currentTime").textContent =
+    timeFormat(audio.currentTime);
+
+  document.getElementById("duration").textContent =
+    timeFormat(audio.duration);
+
+  if (Number.isFinite(audio.duration) && audio.duration > 0) {
+    document.getElementById("seek").value =
+      (audio.currentTime / audio.duration) * 100;
+  }
+});
+
+document.getElementById("seek").addEventListener("input", event => {
+  if (Number.isFinite(audio.duration)) {
+    audio.currentTime =
+      (Number(event.target.value) / 100) * audio.duration;
+  }
+});
+
+document.getElementById("volume").addEventListener("input", event => {
+  audio.volume = Number(event.target.value);
+});
+
+/* INITIAL SETTINGS */
+audio.volume = 0.8;
+
+renderFav();
+renderQueue();
+
+/* AUTO DISCOVER ON OPEN */
+loadTrending();
+
 </script>
 </body>
 </html>
