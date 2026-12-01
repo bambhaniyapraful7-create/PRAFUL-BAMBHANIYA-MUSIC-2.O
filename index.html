@@ -1,122 +1,283 @@
 
 <!DOCTYPE html>
-<html lang="gu">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#16070d">
-<title>PRAFUL BAMBHANIYA MUSIC 2.O</title>
+<meta name="theme-color" content="#121212">
+<title>PRAFUL MUSIC 2.O</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#100a10;color:#fff;font-family:Arial,sans-serif;padding-bottom:150px}
-header{padding:20px;text-align:center;background:#1c0b15;border-bottom:1px solid #ff315f}
-header h2{margin:0;color:#ff8fb1}
-header p{color:#aaa;font-size:12px}
-.hero{text-align:center;padding:25px 15px}
-.hero h1{font-size:25px}
-.hero span{color:#ff315f}
-.search{display:flex;gap:8px;max-width:600px;margin:20px auto}
-input{min-width:0}
-.search input{flex:1;padding:14px;border-radius:30px;border:1px solid #563044;background:#21121d;color:white}
-button{border:0;cursor:pointer;border-radius:12px;padding:11px;background:#ff315f;color:white;font-weight:bold}
-.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.chips button{background:#291522;border:1px solid #563044}
-.chips button.active{background:#ff315f}
-main{max-width:1100px;margin:auto;padding:15px}
-.heading{margin:15px 0;color:#ff8fb1}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:13px}
-.card{background:#20131e;border:1px solid #392333;padding:10px;border-radius:15px;min-width:0}
-.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#392333}
-.card h3{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
-.card p{font-size:12px;color:#aaa}
-.actions{display:flex;gap:6px}
-.actions button{flex:1;padding:9px}
-.secondary{background:#392333}
-#status{text-align:center;color:#ff8fb1;padding:15px}
-#queue{color:#ccc;font-size:13px;line-height:2}
-.player{position:fixed;bottom:0;left:0;width:100%;background:#1b101a;border-top:2px solid #ff315f;padding:12px 15px;z-index:10}
-.now{display:flex;align-items:center;gap:10px;max-width:650px;margin:auto}
-.now img{width:48px;height:48px;object-fit:cover;border-radius:8px}
-.now div{flex:1;min-width:0}
-.now b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.now small{color:#ff8fb1}
-.controls{display:flex;justify-content:center;gap:10px;margin:10px}
-.controls button{min-width:45px}
-#play{background:#ff315f;font-size:17px}
-audio{display:none}
-input[type=range]{width:100%;accent-color:#ff315f}
-footer{text-align:center;color:#777;padding:20px;font-size:12px}
+:root{
+ --bg:#000;
+ --panel:#121212;
+ --card:#181818;
+ --green:#1ed760;
+ --text:#fff;
+ --muted:#aaa;
+}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;
+ padding-bottom:115px;
+}
+button{cursor:pointer;border:0;font-weight:bold}
+.app{
+ display:grid;
+ grid-template-columns:235px 1fr;
+ gap:8px;
+ min-height:calc(100vh - 115px);
+ padding:8px;
+}
+.sidebar{
+ background:var(--panel);
+ border-radius:10px;
+ padding:20px 14px;
+}
+.logo{font-size:21px;font-weight:bold;color:var(--green);margin-bottom:30px}
+.logo span{color:white}
+.nav button{
+ width:100%;display:block;text-align:left;
+ background:transparent;color:#aaa;
+ padding:13px 10px;border-radius:7px;
+ font-size:15px;margin-bottom:5px;
+}
+.nav button:hover,.nav button.active{color:white;background:#282828}
+.sidebar h4{color:#aaa;margin-top:30px}
+.library{color:#aaa;font-size:13px;line-height:2}
+.content{
+ background:linear-gradient(#242424,#121212 350px);
+ border-radius:10px;padding:22px;
+ min-width:0;overflow:hidden;
+}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.round{background:#080808;color:white;border-radius:50%;width:36px;height:36px;font-size:19px}
+.searchbox{
+ background:#fff;border-radius:30px;padding:12px 18px;
+ display:flex;align-items:center;gap:10px;
+ max-width:450px;width:100%;
+}
+.searchbox input{border:0;outline:0;width:100%;font-size:14px}
+.searchbox button{background:none;color:#111;font-size:18px}
+.profile{background:#222;color:white;border-radius:20px;padding:9px 13px}
+.hero{padding:30px 0 20px}
+.hero h1{font-size:32px;margin:0 0 10px}
+.hero p{color:#bbb}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}
+.chips button{
+ border-radius:25px;padding:10px 17px;
+ background:#333;color:white;
+}
+.chips button.active,.chips button:hover{background:var(--green);color:#000}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:28px 0 15px}
+.section-title h2{font-size:21px;margin:0}
+.section-title small{color:#aaa}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+ gap:16px;
+}
+.card{
+ background:var(--card);padding:13px;border-radius:9px;
+ min-width:0;transition:.2s;
+}
+.card:hover{background:#292929;transform:translateY(-3px)}
+.card img{
+ width:100%;aspect-ratio:1;object-fit:cover;
+ border-radius:7px;background:#333;
+}
+.card h3{font-size:14px;margin:12px 0 5px;overflow-wrap:anywhere}
+.card p{font-size:12px;color:#aaa;line-height:1.4}
+.card-actions{display:flex;gap:7px;margin-top:10px}
+.card-actions button{
+ border-radius:30px;padding:9px 13px;
+ background:var(--green);color:#000;
+}
+.card-actions .more{background:#333;color:white}
+#status{color:#ccc;padding:15px 0}
+.panel{
+ background:#181818;border-radius:10px;padding:15px;margin-top:25px;
+}
+.queue-row{
+ display:flex;align-items:center;gap:12px;padding:9px;
+ border-bottom:1px solid #333;
+}
+.queue-row img{width:42px;height:42px;object-fit:cover;border-radius:5px}
+.queue-row div{flex:1;min-width:0}
+.queue-row b{font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.queue-row small{color:#aaa}
+.queue-row button{background:#333;color:white;padding:8px;border-radius:20px}
+.player{
+ position:fixed;bottom:0;left:0;width:100%;z-index:20;
+ background:#181818;border-top:1px solid #333;
+ padding:12px 20px;
+ display:grid;grid-template-columns:1fr 1.4fr 1fr;
+ align-items:center;gap:15px;
+}
+.now{display:flex;align-items:center;gap:11px;min-width:0}
+.now img{width:53px;height:53px;object-fit:cover;border-radius:5px;background:#333}
+.now div{min-width:0}
+.now b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now small{color:#aaa;font-size:11px}
+.heart{background:none;color:white;font-size:22px}
+.player-center{text-align:center}
+.controls{display:flex;align-items:center;justify-content:center;gap:14px}
+.controls button{background:none;color:#ddd;font-size:19px}
+.controls #play{background:white;color:black;border-radius:50%;width:36px;height:36px}
+.progress{width:100%;max-width:450px;margin:8px auto 0;display:flex;gap:8px;align-items:center;color:#aaa;font-size:10px}
+input[type=range]{accent-color:var(--green);cursor:pointer}
+#seek{width:100%}
+.volume{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+#volume{width:100px}
+footer{text-align:center;color:#777;padding:30px;font-size:12px}
+.empty{color:#aaa;font-size:13px;padding:15px}
+@media(max-width:750px){
+ .app{grid-template-columns:1fr;padding:5px}
+ .sidebar{display:none}
+ .content{padding:15px}
+ .hero h1{font-size:25px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .player{grid-template-columns:1fr auto;padding:9px 12px;gap:5px}
+ .player-center{grid-column:1/-1;grid-row:2}
+ .volume{display:none}
+ .now img{width:42px;height:42px}
+ .controls{gap:22px}
+ body{padding-bottom:145px}
+}
 </style>
 </head>
+
 <body>
-<header>
-<h2>🎧 PRAFUL MUSIC 2.O</h2>
-<p>PUBLIC MUSIC • ONLY AUDIO • POWERED BY AUDIUS</p>
-</header>
+<div class="app">
 
-<section class="hero">
-<h1>તમારું સંગીત <span>તમારી દુનિયા</span></h1>
-<p>Search and listen to available Audius music</p>
-<div class="search">
-<input id="query" placeholder="ગીત અથવા કલાકાર શોધો...">
-<button onclick="searchMusic()">🔍</button>
-</div>
-<div class="chips">
-<button class="active" onclick="quickSearch('Gujarati',this)">ગુજરાતી</button>
-<button onclick="quickSearch('Garba',this)">💃 ગરબા</button>
-<button onclick="quickSearch('Bhajan',this)">🙏 ભજન</button>
-<button onclick="quickSearch('Romantic',this)">❤️ પ્રેમ</button>
-<button onclick="quickSearch('Indian',this)">🇮🇳 Indian</button>
-<button onclick="quickSearch('Trending',this)">🔥 Trending</button>
-</div>
-</section>
+<aside class="sidebar">
+ <div class="logo">🎧 PRAFUL <span>MUSIC</span></div>
 
-<main>
-<h3 class="heading" id="listTitle">🎵 ગુજરાતી ગીતો</h3>
-<div id="status">ગીતો લોડ થઈ રહ્યાં છે...</div>
-<div class="grid" id="results"></div>
+ <div class="nav">
+  <button class="active" onclick="home()">🏠 Home</button>
+  <button onclick="focusSearch()">🔍 Search</button>
+  <button onclick="showFavorites()">❤️ Liked Songs</button>
+  <button onclick="showQueue()">🎵 Queue</button>
+ </div>
 
-<h3 class="heading">❤️ Favorites</h3>
-<div class="grid" id="favorites"></div>
+ <h4>YOUR LIBRARY</h4>
+ <div class="library">
+  🎼 Gujarati Music<br>
+  💃 Garba Collection<br>
+  🙏 Bhajan Collection<br>
+  ❤️ Romantic Songs<br>
+  🇮🇳 Hindi Music<br>
+  🔥 Trending Music
+ </div>
+</aside>
 
-<h3 class="heading">📂 Queue</h3>
-<div id="queue">Queue ખાલી છે.</div>
+<main class="content">
+ <div class="topbar">
+  <div>
+   <button class="round" onclick="history.back()">‹</button>
+   <button class="round" onclick="history.forward()">›</button>
+  </div>
+  <div class="searchbox">
+   <span>🔍</span>
+   <input id="query" placeholder="What do you want to play?">
+   <button onclick="searchMusic()">➜</button>
+  </div>
+  <button class="profile">P</button>
+ </div>
+
+ <section class="hero">
+  <h1>Good Music. Good Life. 🎵</h1>
+  <p>Discover music • Listen to audio • Enjoy your world</p>
+ </section>
+
+ <div class="chips">
+  <button class="active" onclick="quickSearch('Gujarati',this)">Gujarati</button>
+  <button onclick="quickSearch('Garba',this)">💃 Garba</button>
+  <button onclick="quickSearch('Bhajan',this)">🙏 Bhajan</button>
+  <button onclick="quickSearch('Romantic',this)">❤️ Romantic</button>
+  <button onclick="quickSearch('Hindi',this)">Hindi</button>
+  <button onclick="quickSearch('Bollywood',this)">Bollywood</button>
+  <button onclick="loadTrending()">🔥 Trending</button>
+ </div>
+
+ <div class="section-title">
+  <h2 id="listTitle">🎵 Discover Music</h2>
+  <small id="count"></small>
+ </div>
+
+ <div id="status">⏳ Loading music...</div>
+ <div class="grid" id="results"></div>
+
+ <div class="panel" id="favPanel">
+  <div class="section-title">
+   <h2>❤️ Liked Songs</h2>
+  </div>
+  <div class="grid" id="favorites"></div>
+ </div>
+
+ <div class="panel" id="queuePanel">
+  <div class="section-title">
+   <h2>🎵 Playing Queue</h2>
+   <button class="profile" onclick="clearQueue()">Clear</button>
+  </div>
+  <div id="queue"><div class="empty">Queue is empty.</div></div>
+ </div>
+
+ <footer>PRAFUL BAMBHANIYA MUSIC 2.O • AUDIO PLAYER</footer>
 </main>
-
-<footer>
-PRAFUL BAMBHANIYA MUSIC 2.O<br>
-Audio streaming powered by Audius
-</footer>
+</div>
 
 <div class="player">
-<div class="now">
-<img id="cover" src="" alt="Cover">
-<div>
-<b id="title">ગીત પસંદ કરો</b>
-<small id="artist">PRAFUL MUSIC</small>
-</div>
-<button class="secondary" onclick="toggleFav()">♡</button>
-</div>
-<audio id="audio" preload="none"></audio>
-<div class="controls">
-<button class="secondary" onclick="previous()">⏮</button>
-<button id="play" onclick="togglePlay()">▶</button>
-<button class="secondary" onclick="next()">⏭</button>
-<button class="secondary" onclick="toggleShuffle()">🔀</button>
-</div>
-<input id="volume" type="range" min="0" max="1" step="0.01" value="0.8">
+ <div class="now">
+  <img id="cover" alt="Cover">
+  <div>
+   <b id="title">Choose a song</b>
+   <small id="artist">PRAFUL MUSIC</small>
+  </div>
+  <button class="heart" onclick="toggleFav()">♡</button>
+ </div>
+
+ <div class="player-center">
+  <div class="controls">
+   <button onclick="toggleShuffle()" title="Shuffle">🔀</button>
+   <button onclick="previous()">⏮</button>
+   <button id="play" onclick="togglePlay()">▶</button>
+   <button onclick="next()">⏭</button>
+   <button onclick="toggleRepeat()" title="Repeat">🔁</button>
+  </div>
+  <div class="progress">
+   <span id="currentTime">0:00</span>
+   <input type="range" id="seek" min="0" max="100" value="0">
+   <span id="duration">0:00</span>
+  </div>
+ </div>
+
+ <div class="volume">
+  🔊 <input type="range" id="volume" min="0" max="1" step=".01" value=".8">
+ </div>
 </div>
 
+<audio id="audio" preload="none"></audio>
+
 <script>
+"use strict";
+
+/* OFFICIAL AUDIUS DISCOVERY PROVIDER */
 const API="https://discoveryprovider.audius.co/v1";
 const APP="PRAFUL_MUSIC";
 const audio=document.getElementById("audio");
 
 let songs=[];
 let queue=[];
-let index=-1;
+let currentSong=null;
 let shuffle=false;
-let favorites=JSON.parse(localStorage.getItem("praful_audius_fav")||"[]");
+let repeat=false;
+
+let favorites=[];
+try{
+ favorites=JSON.parse(localStorage.getItem("praful_audius_fav")||"[]");
+ if(!Array.isArray(favorites))favorites=[];
+}catch(e){favorites=[];}
 
 function getKey(){
  return localStorage.getItem("praful_audius_key")||"";
@@ -124,81 +285,86 @@ function getKey(){
 
 async function api(path){
  const headers={};
- if(getKey()) headers["x-api-key"]=getKey();
+ if(getKey())headers["x-api-key"]=getKey();
+
  const response=await fetch(API+path,{headers});
- if(!response.ok) throw Error("Audius API error: "+response.status);
+ if(!response.ok)throw Error("API Error "+response.status);
  return response.json();
 }
 
-function artwork(song){
- return song.artwork?.["480x480"]||
- song.artwork?.["150x150"]||
- "";
+function art(s){
+ return s.artwork?.["480x480"]||
+ s.artwork?.["150x150"]||"";
 }
 
-async function searchMusic(){
- const q=document.getElementById("query").value.trim();
- if(!q)return;
- document.getElementById("listTitle").textContent="🔍 "+q;
- await loadSongs("/tracks/search?query="+encodeURIComponent(q)+"&limit=30");
+function setStatus(msg){
+ document.getElementById("status").textContent=msg;
 }
 
-async function quickSearch(q,btn){
- document.getElementById("query").value=q;
- document.querySelectorAll(".chips button").forEach(b=>b.classList.remove("active"));
- if(btn)btn.classList.add("active");
- if(q==="Trending"){
-  document.getElementById("listTitle").textContent="🔥 Trending";
-  await loadSongs("/tracks/trending?time=week&limit=30");
- }else{
-  await searchMusic();
- }
-}
-
-async function loadSongs(path){
- const status=document.getElementById("status");
- status.textContent="⏳ ગીતો શોધાઈ રહ્યાં છે...";
+async function loadSongs(path,title){
+ setStatus("⏳ Finding songs...");
  document.getElementById("results").innerHTML="";
+ document.getElementById("listTitle").textContent=title;
+
  try{
   const data=await api(path);
   songs=(data.data||[]).filter(s=>s.is_streamable!==false);
   renderSongs();
-  status.textContent=songs.length?
-   "🎵 "+songs.length+" ગીતો મળ્યાં":
-   "આ શોધમાં ગીતો મળ્યાં નથી.";
- }catch(e){
-  status.textContent="❌ "+e.message+" — ફરી પ્રયાસ કરો.";
+  setStatus(songs.length?"🎵 "+songs.length+" songs found":"No songs found.");
+  document.getElementById("count").textContent=songs.length+" tracks";
+ }catch(error){
+  setStatus("❌ "+error.message+" — Please try again.");
  }
+}
+
+function searchMusic(){
+ const q=document.getElementById("query").value.trim();
+ if(!q)return;
+ loadSongs("/tracks/search?query="+encodeURIComponent(q)+"&limit=30","🔍 "+q);
+}
+
+function quickSearch(q,btn){
+ document.getElementById("query").value=q;
+ document.querySelectorAll(".chips button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ searchMusic();
+}
+
+function loadTrending(){
+ loadSongs("/tracks/trending?time=week&limit=30","🔥 Trending Music");
 }
 
 function renderSongs(){
  const box=document.getElementById("results");
  box.innerHTML="";
- songs.forEach((s,i)=>{
+
+ songs.forEach(song=>{
   const card=document.createElement("div");
   card.className="card";
 
   const img=document.createElement("img");
-  img.src=artwork(s);
+  img.src=art(song);
   img.alt="Album cover";
+  img.loading="lazy";
 
   const name=document.createElement("h3");
-  name.textContent=s.title||"Untitled";
+  name.textContent=song.title||"Unknown Track";
 
   const artist=document.createElement("p");
-  artist.textContent=s.user?.name||"Audius Artist";
+  artist.textContent=song.user?.name||"Audius Artist";
 
   const actions=document.createElement("div");
-  actions.className="actions";
+  actions.className="card-actions";
 
   const play=document.createElement("button");
-  play.textContent="▶";
-  play.onclick=()=>playSong(i);
+  play.textContent="▶ Play";
+  play.onclick=()=>playSong(song);
 
   const add=document.createElement("button");
+  add.className="more";
   add.textContent="＋";
-  add.className="secondary";
-  add.onclick=()=>addQueue(s);
+  add.title="Add to Queue";
+  add.onclick=()=>addQueue(song);
 
   actions.append(play,add);
   card.append(img,name,artist,actions);
@@ -206,104 +372,146 @@ function renderSongs(){
  });
 }
 
-async function playSong(i){
- if(i<0||i>=songs.length)return;
- index=i;
- const s=songs[index];
+async function playSong(song){
+ if(!song)return;
+ currentSong=song;
 
- document.getElementById("title").textContent=s.title||"Unknown";
- document.getElementById("artist").textContent=s.user?.name||"Audius Artist";
- document.getElementById("cover").src=artwork(s);
+ document.getElementById("title").textContent=song.title||"Unknown";
+ document.getElementById("artist").textContent=song.user?.name||"Audius Artist";
+ document.getElementById("cover").src=art(song);
+ document.getElementById("play").textContent="⏳";
 
  audio.pause();
- audio.src=API+"/tracks/"+encodeURIComponent(s.id)+
- "/stream?app_name="+APP+
- (getKey()?"&api_key="+encodeURIComponent(getKey()):"");
 
+ let stream=API+"/tracks/"+encodeURIComponent(song.id)+
+ "/stream?app_name="+encodeURIComponent(APP);
+
+ if(getKey())stream+="&api_key="+encodeURIComponent(getKey());
+
+ audio.src=stream;
  audio.load();
+
  try{
   await audio.play();
-  document.getElementById("play").textContent="⏸";
  }catch(e){
   document.getElementById("play").textContent="▶";
-  alert("આ ગીત ચલાવી શકાયું નથી. બીજું ગીત પસંદ કરો.");
+  setStatus("આ ગીત ચલાવી શકાયું નથી. બીજું ગીત અજમાવો.");
  }
 }
 
 function togglePlay(){
- if(!audio.src){
-  if(songs.length)playSong(0);
+ if(!currentSong){
+  if(songs.length)playSong(songs[0]);
   return;
  }
- if(audio.paused){
-  audio.play().catch(()=>{});
- }else{
-  audio.pause();
- }
+ if(audio.paused)audio.play().catch(()=>{});
+ else audio.pause();
 }
 
 function next(){
- if(!songs.length)return;
- if(shuffle){
-  let n=Math.floor(Math.random()*songs.length);
-  if(songs.length>1&&n===index)n=(n+1)%songs.length;
-  playSong(n);
- }else{
-  playSong((index+1)%songs.length);
+ if(repeat&&currentSong){
+  audio.currentTime=0;
+  audio.play().catch(()=>{});
+  return;
  }
+
+ if(queue.length){
+  playSong(queue.shift());
+  renderQueue();
+  return;
+ }
+
+ if(!songs.length)return;
+
+ let i=songs.findIndex(s=>s.id===currentSong?.id);
+ if(shuffle)i=Math.floor(Math.random()*songs.length);
+ else i=(i+1)%songs.length;
+
+ playSong(songs[i]);
 }
 
 function previous(){
  if(audio.currentTime>3){
   audio.currentTime=0;
- }else if(songs.length){
-  playSong((index-1+songs.length)%songs.length);
+  return;
  }
+ if(!songs.length)return;
+ let i=songs.findIndex(s=>s.id===currentSong?.id);
+ i=(i-1+songs.length)%songs.length;
+ playSong(songs[i]);
 }
 
 function toggleShuffle(){
  shuffle=!shuffle;
- alert(shuffle?"Shuffle ON":"Shuffle OFF");
+ setStatus(shuffle?"🔀 Shuffle ON":"🔀 Shuffle OFF");
 }
 
-audio.addEventListener("ended",next);
-audio.addEventListener("play",()=>{
- document.getElementById("play").textContent="⏸";
-});
-audio.addEventListener("pause",()=>{
- document.getElementById("play").textContent="▶";
-});
-
-document.getElementById("volume").oninput=e=>{
- audio.volume=Number(e.target.value);
-};
-audio.volume=0.8;
+function toggleRepeat(){
+ repeat=!repeat;
+ setStatus(repeat?"🔁 Repeat ON":"🔁 Repeat OFF");
+}
 
 function addQueue(song){
  queue.push(song);
  renderQueue();
+ setStatus("＋ Added to queue");
 }
 
 function renderQueue(){
  const box=document.getElementById("queue");
  box.innerHTML="";
+
  if(!queue.length){
-  box.textContent="Queue ખાલી છે.";
+  box.innerHTML='<div class="empty">Queue is empty.</div>';
   return;
  }
- queue.forEach((s,i)=>{
+
+ queue.forEach((song,i)=>{
   const row=document.createElement("div");
-  row.textContent=(i+1)+". "+s.title;
+  row.className="queue-row";
+
+  const img=document.createElement("img");
+  img.src=art(song);
+
+  const info=document.createElement("div");
+  const name=document.createElement("b");
+  name.textContent=song.title||"Unknown";
+  const artist=document.createElement("small");
+  artist.textContent=song.user?.name||"Audius Artist";
+  info.append(name,artist);
+
+  const play=document.createElement("button");
+  play.textContent="▶";
+  play.onclick=()=>{
+   queue.splice(i,1);
+   playSong(song);
+   renderQueue();
+  };
+
+  const remove=document.createElement("button");
+  remove.textContent="✕";
+  remove.onclick=()=>{
+   queue.splice(i,1);
+   renderQueue();
+  };
+
+  row.append(img,info,play,remove);
   box.append(row);
  });
 }
 
+function clearQueue(){
+ queue=[];
+ renderQueue();
+}
+
 function toggleFav(){
- if(index<0)return;
- const s=songs[index];
- const found=favorites.findIndex(x=>x.id===s.id);
- if(found>=0)favorites.splice(found,1);
- else favorites.push(s);
+ if(!currentSong)return;
+
+ const i=favorites.findIndex(s=>s.id===currentSong.id);
+ if(i>=0)favorites.splice(i,1);
+ else favorites.push(currentSong);
+
  localStorage.setItem("praful_audius_fav",JSON.stringify(favorites));
  renderFav();
 }
@@ -311,28 +519,103 @@ function toggleFav(){
 function renderFav(){
  const box=document.getElementById("favorites");
  box.innerHTML="";
- favorites.forEach(s=>{
+
+ if(!favorites.length){
+  box.innerHTML='<div class="empty">No liked songs yet.</div>';
+  return;
+ }
+
+ favorites.forEach(song=>{
   const card=document.createElement("div");
   card.className="card";
+
+  const img=document.createElement("img");
+  img.src=art(song);
+
   const name=document.createElement("h3");
-  name.textContent=s.title;
+  name.textContent=song.title||"Unknown";
+
   const play=document.createElement("button");
-  play.textContent="▶";
-  play.onclick=()=>{
-   songs=[s];
-   playSong(0);
+  play.textContent="▶ Play";
+  play.onclick=()=>playSong(song);
+
+  const remove=document.createElement("button");
+  remove.className="more";
+  remove.textContent="♡";
+  remove.onclick=()=>{
+   favorites=favorites.filter(s=>s.id!==song.id);
+   localStorage.setItem("praful_audius_fav",JSON.stringify(favorites));
+   renderFav();
   };
-  card.append(name,play);
+
+  const actions=document.createElement("div");
+  actions.className="card-actions";
+  actions.append(play,remove);
+
+  card.append(img,name,actions);
   box.append(card);
  });
 }
+
+function home(){
+ document.getElementById("listTitle").textContent="🎵 Discover Music";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function focusSearch(){
+ document.getElementById("query").focus();
+}
+
+function showFavorites(){
+ document.getElementById("favPanel").scrollIntoView({behavior:"smooth"});
+}
+
+function showQueue(){
+ document.getElementById("queuePanel").scrollIntoView({behavior:"smooth"});
+}
+
+function timeFormat(seconds){
+ if(!Number.isFinite(seconds))return "0:00";
+ let m=Math.floor(seconds/60);
+ let s=Math.floor(seconds%60);
+ return m+":"+String(s).padStart(2,"0");
+}
+
+audio.addEventListener("play",()=>{
+ document.getElementById("play").textContent="Ⅱ";
+});
+audio.addEventListener("pause",()=>{
+ document.getElementById("play").textContent="▶";
+});
+audio.addEventListener("ended",next);
+
+audio.addEventListener("timeupdate",()=>{
+ document.getElementById("currentTime").textContent=timeFormat(audio.currentTime);
+ document.getElementById("duration").textContent=timeFormat(audio.duration);
+
+ if(Number.isFinite(audio.duration)&&audio.duration>0){
+  document.getElementById("seek").value=(audio.currentTime/audio.duration)*100;
+ }
+});
+
+document.getElementById("seek").addEventListener("input",e=>{
+ if(Number.isFinite(audio.duration)){
+  audio.currentTime=(Number(e.target.value)/100)*audio.duration;
+ }
+});
+
+document.getElementById("volume").addEventListener("input",e=>{
+ audio.volume=Number(e.target.value);
+});
 
 document.getElementById("query").addEventListener("keydown",e=>{
  if(e.key==="Enter")searchMusic();
 });
 
+audio.volume=.8;
 renderFav();
-loadSongs("/tracks/search?query=Gujarati&limit=30");
+renderQueue();
+loadSongs("/tracks/search?query=Gujarati&limit=30","🎵 Gujarati Music");
 </script>
 </body>
 </html>
